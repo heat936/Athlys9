@@ -1,0 +1,120 @@
+name: Athlys integrated preview — public hosted runner
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/athlys-integrated-public-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: athlys-integrated-public-qa
+  cancel-in-progress: true
+jobs:
+  qa:
+    if: github.repository == 'heat936/Athlys9' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Fetch exact reviewed QA source privately
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: heat936/Athlys2
+          ref: d0f553fe4432e64b36168edb19ab003069063340
+          token: ${{ secrets.ATHLYS_READ_TOKEN }}
+          persist-credentials: false
+          path: source
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Verify source and staging boundary
+        run: |
+          set -euo pipefail
+          test "$(git -C source rev-parse HEAD)" = d0f553fe4432e64b36168edb19ab003069063340
+          grep -q 'avonfqgechvrnqxmbufn.supabase.co' source/web/app-config.js
+          ! grep -q 'ixccwxonchzzjdjeajzw' source/web/app-config.js
+          grep -q 'nutritionVisionPreview: false' source/web/app-config.js
+      - name: Install and compile web runtime
+        working-directory: source
+        run: |
+          set -euo pipefail
+          if test -f package-lock.json; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
+          npm run build:web
+      - name: Run integrated tests
+        working-directory: source
+        run: |
+          set -euo pipefail
+          npm test
+          node --check web/app.js
+          node --check web/sw.js
+      - name: Download previously verified native QA baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p base output
+          gh release download athlys-v10-excel-paired-rpe-qa-20261123 --repo heat936/Athlys9 --pattern Athlys-V10-Excel-IRL.apk --dir base
+          gh release download athlys-v10-excel-paired-rpe-qa-20261123 --repo heat936/Athlys9 --pattern SHA256SUMS.txt --dir base
+          (cd base && sha256sum -c SHA256SUMS.txt)
+          unzip -t base/Athlys-V10-Excel-IRL.apk >/dev/null
+          unzip -p base/Athlys-V10-Excel-IRL.apk assets/public/app-config.js | grep -q avonfqgechvrnqxmbufn.supabase.co
+      - name: Package client runtime only (no private checkout, tests or data)
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile, ZIP_DEFLATED
+          import re
+          root=Path('source/web')
+          files={}
+          allowed={'.html','.js','.css','.webmanifest','.svg','.png','.jpg','.jpeg','.webp','.ico','.woff','.woff2','.wasm','.mp4','.txt','.json'}
+          for p in root.rglob('*'):
+              if not p.is_file() or p.is_symlink(): continue
+              r=p.relative_to(root)
+              if any(x.startswith('.') or x in {'node_modules','tests','test','research','data'} for x in r.parts): continue
+              if r.suffix.lower() not in allowed or re.search(r'(^|[.-])(test|spec|secret|credential|token|fixture)([.-]|$)',p.name,re.I): continue
+              if len(r.parts)>1 and r.parts[0] not in {'assets','athlys-light-lm-runtime'}: continue
+              if r.suffix=='.json' and str(r)!='athlys-light-lm-runtime/model.json': continue
+              if r.suffix=='.txt' and str(r) not in {'robots.txt','athlys-light-lm-runtime/wllama-LICENSE'}: continue
+              files[r.as_posix()]=p.read_bytes()
+          required={'mobile.html','app.js','app-config.js','sw.js','mobile.webmanifest','athlys-rpe-semantic-ml.js','athlys-nutrition-mobile.js','athlys-meal-capture.js','athlys-cycle-mobile.js','supabase-client.bundle.js'}
+          assert required<=files.keys(), required-files.keys()
+          assert b'avonfqgechvrnqxmbufn' in files['app-config.js'] and b'ixccwxonchzzjdjeajzw' not in files['app-config.js']
+          assert not any(b'-----BEGIN PRIVATE KEY-----' in v or b'sb_secret_' in v for k,v in files.items() if k.endswith(('.js','.json','.html')))
+          with ZipFile('output/Athlys-integrated-PWA-QA.zip','w',ZIP_DEFLATED) as z:
+              for k,v in files.items(): z.writestr(k,v)
+          # Preserve the baseline native shell; replace only distributed client assets.
+          with ZipFile('base/Athlys-V10-Excel-IRL.apk') as b, ZipFile('output/unsigned.apk','w') as out:
+              replacement={'assets/public/'+k:v for k,v in files.items()}
+              # Keep native bootstrap index; mobile entry and its modules are updated.
+              replacement.pop('assets/public/index.html',None)
+              for info in b.infolist():
+                  if info.filename in replacement or info.filename.startswith('META-INF/'): continue
+                  out.writestr(info,b.read(info.filename))
+              for k,v in replacement.items(): out.writestr(k,v,compress_type=ZIP_DEFLATED)
+          with ZipFile('output/unsigned.apk') as z:
+              assert all('assets/public/'+k in z.namelist() for k in required)
+              assert b'function nutritionEnabled()' in z.read('assets/public/app.js')
+          PY
+      - name: Align and sign disposable QA APK
+        run: |
+          set -euo pipefail
+          TOOLS="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          "$TOOLS/zipalign" -f -p 4 output/unsigned.apk output/Athlys-integrated-QA.apk
+          keytool -genkeypair -noprompt -alias qa -keystore "$RUNNER_TEMP/qa.jks" -storepass QAandroid123 -keypass QAandroid123 -keyalg RSA -keysize 3072 -validity 30 -dname 'CN=Athlys integrated QA, O=Athlys, C=FR' >/dev/null 2>&1
+          "$TOOLS/apksigner" sign --ks "$RUNNER_TEMP/qa.jks" --ks-key-alias qa --ks-pass pass:QAandroid123 --key-pass pass:QAandroid123 output/Athlys-integrated-QA.apk
+          "$TOOLS/apksigner" verify --verbose output/Athlys-integrated-QA.apk
+          "$TOOLS/zipalign" -c -p 4 output/Athlys-integrated-QA.apk
+          rm output/unsigned.apk
+          unzip -t output/Athlys-integrated-PWA-QA.zip >/dev/null
+          (cd output && sha256sum *.apk *.zip > SHA256SUMS.txt)
+      - name: Upload distributed QA clients only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: athlys-integrated-public-qa
+          path: |
+            output/Athlys-integrated-QA.apk
+            output/Athlys-integrated-PWA-QA.zip
+            output/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 7
