@@ -44,7 +44,7 @@ html=re.sub(r'<script>\(function\(\)\{var c=window\.Capacitor;.*?</script>',"",h
 sw=(out/"sw.js").read_text()
 required=set(re.findall(r'(?:src|href)="/([^"?]+)(?:\?[^"]*)?"',html))
 required.update(re.findall(r'^\s*"/([^"?]+)(?:\?[^"]*)?",?\s*$',sw,re.M))
-required.update(["app.js","mobile.html","mobile.webmanifest","athlys-cycle-mobile.js","athlys-nutrition-mobile.js","assets/brand/lockup-horizontal.svg","assets/brand/lockup-horizontal-inverse.svg"])
+required.update(["assets/fonts/inter-latin-ext-wght-normal.woff2","assets/fonts/inter-latin-wght-normal.woff2","assets/brand/track-editorial.webp","assets/brand/icons.svg","assets/brand/symbol-free.svg","athlys-brand.css","app.js","mobile.html","mobile.webmanifest","athlys-cycle-mobile.js","athlys-nutrition-mobile.js","assets/brand/lockup-horizontal.svg","assets/brand/lockup-horizontal-inverse.svg"])
 missing=sorted(p for p in required if not (out/p).is_file())
 assert not missing,"Missing web runtime files: "+", ".join(missing)
 for p in out.rglob("*"):

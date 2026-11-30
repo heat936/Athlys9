@@ -1,0 +1,1166 @@
+/* Athlys app design system · Cahier visuel 1.0, annexe A */
+@font-face {
+  font-family: Inter;
+  src: url("/assets/fonts/inter-latin-ext-wght-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: Inter;
+  src: url("/assets/fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+html[data-athlys-brand] {
+  --athlys-navy: #0B1F3A;
+  --athlys-lime: #B6F349;
+  --athlys-cyan: #24D3EE;
+  --athlys-orange: #FA923C;
+  --athlys-white: #FFFFFF;
+  --athlys-ink: #111111;
+  --neutral-50: #F5F6F7;
+  --neutral-100: #EBEDEF;
+  --neutral-200: #D8DBDF;
+  --neutral-300: #B6BCC4;
+  --neutral-400: #8A93A0;
+  --neutral-500: #687485;
+  --neutral-600: #4A596D;
+  --neutral-700: #32435A;
+  --neutral-800: #1F314A;
+  --neutral-900: var(--athlys-navy);
+  --lime-700: #578309;
+  --cyan-700: #0B8294;
+  --orange-700: #BE5905;
+  --red-700: #E12D33;
+  --red-500: #E5484D;
+  --lime-50: #F5FDE6;
+  --cyan-50: #E0F9FD;
+  --orange-50: #FEF0E4;
+  --red-50: #FBE5E6;
+  --navy-surface: #1A2C46;
+  --navy-raised: #23354E;
+  --navy-border: #37475D;
+  --navy-border-strong: #4F5E71;
+  --lime-hover: #CBF77F;
+  --lime-pressed: #9FDB36;
+  --red-on-navy: #FF7A7F;
+  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --radius-sm: .5rem;
+  --radius-md: .75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+  --target: 44px;
+  --font-caption: .75rem;
+  --font-small: .875rem;
+  --font-body: 1rem;
+  --font-h4: 1.25rem;
+  --font-h3: 1.5rem;
+  --font-h2: 2rem;
+  --font-h1: 2.5rem;
+  --font-kpi: 1.75rem;
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 320ms;
+  --ease-standard: cubic-bezier(.2, 0, 0, 1);
+}
+
+html[data-athlys-brand]:not([data-theme="dark"]) {
+  color-scheme: light;
+  --color-bg: var(--neutral-50);
+  --color-surface: var(--athlys-white);
+  --color-surface-muted: var(--neutral-50);
+  --color-border: var(--neutral-200);
+  --color-border-strong: var(--neutral-300);
+  --color-control-outline: var(--neutral-400);
+  --color-text: var(--athlys-navy);
+  --color-text-body: var(--neutral-800);
+  --color-text-secondary: var(--neutral-600);
+  --color-text-muted: var(--neutral-600);
+  --color-primary: var(--athlys-navy);
+  --color-primary-hover: var(--neutral-800);
+  --color-primary-pressed: var(--neutral-700);
+  --color-on-primary: var(--athlys-white);
+  --color-focus: var(--cyan-700);
+  --color-success: var(--lime-700);
+  --color-info: var(--cyan-700);
+  --color-warning: var(--orange-700);
+  --color-danger: var(--red-700);
+  --color-success-bg: var(--lime-50);
+  --color-info-bg: var(--cyan-50);
+  --color-warning-bg: var(--orange-50);
+  --color-danger-bg: var(--red-50);
+  --color-on-state-bg: var(--athlys-navy);
+  --metric-ctl: var(--cyan-700);
+  --metric-atl: var(--orange-700);
+  --metric-tsb: var(--lime-700);
+  --metric-tss: var(--athlys-navy);
+  --typing-caret: var(--cyan-700);
+}
+
+html[data-athlys-brand][data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: var(--athlys-navy);
+  --color-surface: var(--navy-surface);
+  --color-surface-muted: var(--navy-raised);
+  --color-border: var(--navy-border);
+  --color-border-strong: var(--navy-border-strong);
+  --color-control-outline: var(--neutral-400);
+  --color-text: var(--neutral-50);
+  --color-text-body: var(--neutral-50);
+  --color-text-secondary: var(--neutral-300);
+  --color-text-muted: var(--neutral-300);
+  --color-primary: var(--athlys-lime);
+  --color-primary-hover: var(--lime-hover);
+  --color-primary-pressed: var(--lime-pressed);
+  --color-on-primary: var(--athlys-navy);
+  --color-focus: var(--athlys-cyan);
+  --color-success: var(--athlys-lime);
+  --color-info: var(--athlys-cyan);
+  --color-warning: var(--athlys-orange);
+  --color-danger: var(--red-on-navy);
+  --color-success-bg: var(--navy-raised);
+  --color-info-bg: var(--navy-raised);
+  --color-warning-bg: var(--navy-raised);
+  --color-danger-bg: var(--navy-raised);
+  --color-on-state-bg: var(--neutral-50);
+  --metric-ctl: var(--athlys-cyan);
+  --metric-atl: var(--athlys-orange);
+  --metric-tsb: var(--athlys-lime);
+  --metric-tss: var(--athlys-white);
+  --typing-caret: var(--athlys-lime);
+}
+
+/* Aliases for the existing screens and layout styles. */
+html[data-athlys-brand][data-athlys-brand] {
+  --athlys-bg: var(--color-bg);
+  --athlys-surface: var(--color-surface);
+  --athlys-surface-soft: var(--color-surface-muted);
+  --athlys-surface-raised: var(--color-surface-muted);
+  --athlys-text: var(--color-text);
+  --athlys-text-soft: var(--color-text-body);
+  --athlys-muted: var(--color-text-secondary);
+  --athlys-soft: var(--color-text-muted);
+  --athlys-line: var(--color-border);
+  --athlys-line-strong: var(--color-control-outline);
+  --athlys-blue: var(--color-info);
+  --athlys-green: var(--color-success);
+  --athlys-gradient: none;
+  --athlys-radius: var(--radius-lg);
+  --athlys-radius-sm: var(--radius-md);
+  --athlys-shadow: none;
+  --athlys-shadow-hover: none;
+  --athlys-rail: 240px;
+  --athlys-focus-width: 1200px;
+  --bg: var(--color-bg);
+  --surface: var(--color-surface);
+  --surface2: var(--color-surface-muted);
+  --line: var(--color-border);
+  --text: var(--color-text);
+  --muted: var(--color-text-secondary);
+  --soft: var(--color-text-muted);
+  --cyan: var(--color-info);
+  --green: var(--color-success);
+  --orange: var(--color-warning);
+  --navy: var(--athlys-navy);
+  --white: var(--athlys-white);
+  --paper: var(--color-bg);
+  background: var(--color-bg);
+}
+
+html[data-athlys-brand] body {
+  --bg: var(--color-bg);
+  --surface: var(--color-surface);
+  --surface2: var(--color-surface-muted);
+  --line: var(--color-border);
+  --text: var(--color-text);
+  --muted: var(--color-text-secondary);
+  --soft: var(--color-text-muted);
+  --blue: var(--color-info);
+  --orange: var(--color-warning);
+  --green: var(--color-success);
+  --paper: var(--color-bg);
+  --sidebar-width: var(--athlys-rail);
+  background: var(--color-bg) !important;
+  color: var(--color-text-body) !important;
+}
+
+html[data-athlys-brand] :is(body, #athlys, #club-app, button, input, select, textarea) {
+  font-family: var(--font-sans) !important;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv11" 1;
+}
+
+html[data-athlys-brand] :is(#athlys, #club-app) {
+  background: var(--color-bg) !important;
+  color: var(--color-text-body) !important;
+  font-size: var(--font-body);
+  line-height: 1.5;
+}
+
+html[data-athlys-brand] :is(#athlys, #club-app) *,
+html[data-athlys-brand] :is(#athlys, #club-app) *::before,
+html[data-athlys-brand] :is(#athlys, #club-app) *::after {
+  background-image: none !important;
+  backdrop-filter: none !important;
+}
+
+html[data-athlys-brand] :is(#athlys, #club-app) :is(h1, h2, h3, h4) {
+  color: var(--component-text, var(--color-text)) !important;
+  text-align: start;
+}
+
+html[data-athlys-brand] :is(#athlys, #club-app) h1 { font-size: var(--font-h1) !important; font-weight: 700; line-height: 1.15; letter-spacing: -.025em; }
+html[data-athlys-brand] :is(#athlys, #club-app) h2 { font-size: var(--font-h2) !important; font-weight: 700; line-height: 1.1875; letter-spacing: -.02em; }
+html[data-athlys-brand] :is(#athlys, #club-app) h3 { font-size: var(--font-h3) !important; font-weight: 600; line-height: 1.25; letter-spacing: -.015em; }
+html[data-athlys-brand] :is(#athlys, #club-app) h4 { font-size: var(--font-h4) !important; font-weight: 600; line-height: 1.3; }
+html[data-athlys-brand] :is(#athlys, #club-app) :is(.card-head, .panel-head, .assistant-panel) h2 { font-size: var(--font-h4) !important; }
+html[data-athlys-brand] :is(#athlys, #club-app) p { max-inline-size: 75ch; line-height: 1.5; }
+html[data-athlys-brand] :is(#athlys, #club-app) :is(.muted, small) { color: var(--component-secondary, var(--color-text-secondary)); }
+html[data-athlys-brand] :is(#athlys, #club-app) :is(.eyebrow, .kicker, .auth-card__eyebrow) {
+  color: var(--component-secondary, var(--color-text-secondary)) !important;
+  font-size: var(--font-caption) !important;
+  font-weight: 600;
+  letter-spacing: .12em;
+}
+
+html[data-athlys-brand] :is(#athlys, #club-app) :is(.topbar, .sidebar, .auth-brand, .auth-visual) {
+  --component-text: var(--athlys-white);
+  --component-secondary: var(--neutral-300);
+  background: var(--athlys-navy) !important;
+  color: var(--athlys-white) !important;
+  border-color: var(--navy-border) !important;
+  box-shadow: none !important;
+}
+
+html[data-athlys-brand] :is(#athlys, #club-app) .topbar { min-height: var(--space-16); }
+html[data-athlys-brand] :is(#athlys, #club-app) :is(.brand, .auth-brand) img.athlys-brand-lockup {
+  height: var(--space-8) !important;
+  width: auto !important;
+  max-width: none;
+  object-fit: contain;
+  filter: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+html[data-athlys-brand] :is(#athlys, #club-app) :is(.brand, .auth-visual .auth-brand) { padding: var(--space-2); }
+html[data-athlys-brand] :is(#athlys, #club-app) :is(.auth-brand, .auth-visual) :is(p, em) { color: var(--component-secondary) !important; }
+
+html[data-athlys-brand] :is(#athlys, #club-app) .sidebar :is(button, .nav-item, a) {
+  color: var(--neutral-300) !important;
+  background: transparent !important;
+  min-height: var(--target);
+  border-radius: var(--radius-sm) !important;
+  font-size: var(--font-small) !important;
+  font-weight: 500 !important;
+}
+html[data-athlys-brand] :is(#athlys, #club-app) .sidebar :is(button.active, .nav-item.active, button:hover) {
+  background: var(--navy-raised) !important;
+  color: var(--athlys-white) !important;
+}
+html[data-athlys-brand] :is(#athlys, #club-app) .sidebar :is(button.active, .nav-item.active) {
+  box-shadow: inset 3px 0 var(--athlys-lime) !important;
+}
+html[data-athlys-brand] :is(#athlys, #club-app) .sidebar :is(.ico, i, .nav-copy, .sidebar-workspace, .club-ident) { color: inherit !important; }
+html[data-athlys-brand] :is(#athlys, #club-app) .sidebar :is(.nav-label, .sidebar-group > small) { color: var(--neutral-300) !important; }
+html[data-athlys-brand] :is(#athlys, #club-app) .sidebar :is(.sidebar-emblem, .club-ident img) { background: transparent !important; box-shadow: none !important; }
+
+html[data-athlys-brand] :is(#athlys, #club-app) :is(
+  .card, .metric, .panel, .modal, .person-card, .auth-card, .assistant-panel, .chat-shell,
+  .team-profile, .coach-pulse, .health-provider, .athlys-template, .surface-card, .hero, .empty,
+  .perf-insight, .sync-card
+) {
+  background: var(--color-surface) !important;
+  color: var(--color-text-body) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: none !important;
+}
+html[data-athlys-brand] :is(#athlys, #club-app) :is(.card, .metric, .panel, .person-card) { padding: var(--space-5); }
+html[data-athlys-brand] :is(#athlys, #club-app) .metric :is(b, strong) {
+  color: var(--color-text) !important;
+  font-size: var(--font-kpi) !important;
+  line-height: 1.14;
+  font-weight: 700;
+}
+html[data-athlys-brand] :is(#athlys, #club-app) :is(.metrics, .columns, .perf-grid) { gap: var(--space-4); }
+
+html[data-athlys-brand] :is(#athlys, #club-app) :is(button, .btn) {
+  min-height: var(--target) !important;
+  min-width: var(--target);
+  font-size: var(--font-small);
+  font-weight: 600;
+}
+html[data-athlys-brand] :is(#athlys, #club-app) :is(.btn, .icon-btn, .profile-btn, .mobile-quick-icon, .athlys-command-result) {
+  border-radius: var(--radius-md) !important;
+  transition: background-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+  transform: none !important;
+  filter: none !important;
+}
+html[data-athlys-brand] :is(#athlys, #club-app) :is(.btn.primary, .btn-primary, .btn-accent, .primary-action) {
+  background: var(--color-primary) !important;
+  color: var(--color-on-primary) !important;
+  border-color: var(--color-primary) !important;
+  box-shadow: none !important;
+}
+html[data-athlys-brand] :is(#athlys, #club-app) :is(.btn.primary, .btn-primary, .btn-accent):hover { background: var(--color-primary-hover) !important; }
+html[data-athlys-brand] :is(#athlys, #club-app) :is(.btn.primary, .btn-primary, .btn-accent):active { background: var(--color-primary-pressed) !important; }
+html[data-athlys-brand] :is(#athlys, #club-app) .topbar .desktop-create {
+  background: var(--athlys-lime) !important;
+  color: var(--athlys-navy) !important;
+  border-color: var(--athlys-lime) !important;
+}
+html[data-athlys-brand] :is(#athlys, #club-app) :is(.btn.secondary, .btn-secondary, .btn-outline, .btn-light, .hero-btn) {
+  background: var(--color-surface) !important;
+  color: var(--color-text) !important;
+  border: 1px solid var(--color-control-outline) !important;
+}
+html[data-athlys-brand] :is(#athlys, #club-app) :is(.btn.link, .btn-link) {
+  color: var(--color-text) !important; text-decoration: underline;
+}
+html[data-athlys-brand] :is(#athlys, #club-app) .topbar :is(.icon-btn, .profile-btn, .mobile-quick-icon, .mobile-role-switch button) {
+  background: transparent !important;
+  color: var(--component-text, var(--color-text)) !important;
+  border-color: var(--component-secondary, var(--color-border)) !important;
+}
+html[data-athlys-brand] :is(#athlys, #club-app) :is(input:not([type="checkbox"],[type="radio"],[type="range"]), select, textarea) {
+  min-height: var(--target) !important;
+  background: var(--color-surface) !important;
+  color: var(--color-text) !important;
+  border: 1px solid var(--color-control-outline) !important;
+  border-radius: var(--radius-md) !important;
+  font-size: var(--font-body) !important;
+}
+html[data-athlys-brand] :is(#athlys, #club-app) :is(input, textarea)::placeholder { color: var(--color-text-secondary) !important; }
+html[data-athlys-brand] :is(#athlys, #club-app) :focus-visible {
+  outline: 2px solid var(--color-focus) !important;
+  outline-offset: 2px !important;
+}
+html[data-athlys-brand] :is(#athlys, #club-app) :is(.topbar, .sidebar, .auth-brand) :focus-visible { outline-color: var(--athlys-cyan) !important; }
+html[data-athlys-brand] :is(#athlys, #club-app) [aria-invalid="true"] { border-color: var(--color-danger) !important; }
+
+html[data-athlys-brand] :is(#athlys, #club-app) :is(.nav-icon, .athlys-icon) { width: var(--space-6); height: var(--space-6); flex: none; }
+html[data-athlys-brand] :is(#athlys, #club-app) .mobile-nav {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  min-height: calc(var(--space-20) + env(safe-area-inset-bottom));
+  background: var(--color-surface) !important;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  border-radius: 0;
+  box-shadow: none !important;
+}
+html[data-athlys-brand] :is(#athlys, #club-app) .mobile-nav button {
+  position: relative;
+  color: var(--color-text-secondary) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  gap: var(--space-1);
+}
+html[data-athlys-brand] :is(#athlys, #club-app) .mobile-nav button.active { color: var(--color-text) !important; }
+html[data-athlys-brand] :is(#athlys, #club-app) .mobile-nav button.active::before {
+  content: "";
+  position: absolute;
+  top: var(--space-1);
+  left: calc(50% - var(--space-3));
+  width: var(--space-6);
+  height: var(--space-1);
+  border-radius: var(--radius-full);
+  background: var(--athlys-lime);
+}
+html[data-athlys-brand] :is(#athlys, #club-app) .mobile-nav :is(small, .nav-copy) { color: inherit !important; font-size: var(--font-caption) !important; }
+
+html[data-athlys-brand] :is(#athlys, #club-app) :is(.toast, .notice, .offline-banner) {
+  background: var(--color-surface-muted) !important;
+  color: var(--color-text-body) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: none !important;
+}
+html[data-athlys-brand] :is(#athlys, #club-app) :is(.error, .toast.error) {
+  background: var(--color-danger-bg) !important;
+  color: var(--color-on-state-bg) !important;
+  border-color: var(--color-danger) !important;
+}
+html[data-athlys-brand] :is(#athlys, #club-app) :is(.status.green, .badge.good, .perf-insight.good) {
+  background: var(--color-success-bg) !important; color: var(--color-on-state-bg) !important;
+}
+html[data-athlys-brand] :is(#athlys, #club-app) :is(.status.orange, .badge.warn, .perf-insight.warn) {
+  background: var(--color-warning-bg) !important; color: var(--color-on-state-bg) !important;
+}
+html[data-athlys-brand] :is(#athlys, #club-app) .athlys-chart { color: var(--color-text); }
+.athlys-chart-values table { width: 100%; margin-block: var(--space-2); }
+.athlys-chart-values summary { display: flex; align-items: center; min-height: var(--target); cursor: pointer; text-decoration: underline; }
+
+.athlys-readiness { margin: 0; display: grid; justify-items: center; }
+.athlys-readiness svg { width: min(12rem, 100%); height: auto; overflow: visible; }
+.athlys-readiness .track { stroke: var(--color-border); }
+.athlys-readiness .fill { animation: athlys-fill 600ms var(--ease-standard) both; }
+.athlys-readiness text { fill: var(--color-text); font-family: var(--font-sans); text-anchor: middle; }
+.athlys-readiness figcaption { color: var(--color-text-secondary); font-size: var(--font-small); text-align: center; }
+@keyframes athlys-fill { from { stroke-dasharray: 0 100; } }
+
+html[data-athlys-brand] :is(#athlys, #club-app) .assistant-panel .assistant-content,
+html[data-athlys-brand] #club-assistant-replies {
+  gap: var(--space-3);
+  background: var(--color-surface-muted) !important;
+  border-radius: var(--radius-md);
+}
+html[data-athlys-brand] #club-assistant-replies { display: flex; flex-direction: column; padding: var(--space-4); }
+html[data-athlys-brand] :is(#athlys, #club-app) .assistant-msg {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+  max-width: min(100%, 640px);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-inline-start: 3px solid var(--athlys-cyan);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface) !important;
+  color: var(--color-text-body) !important;
+}
+html[data-athlys-brand] :is(#athlys, #club-app) .assistant-msg.user {
+  align-self: flex-end;
+  width: fit-content;
+  max-width: 80%;
+  border: 1px solid var(--navy-border);
+  border-end-end-radius: var(--space-1);
+  background: var(--athlys-navy) !important;
+  color: var(--athlys-white) !important;
+}
+html[data-athlys-brand] :is(#athlys, #club-app) .assistant-msg > :is(span, b) {
+  display: block;
+  width: auto;
+  height: auto;
+  background: transparent !important;
+  color: var(--color-text-secondary) !important;
+  font-size: var(--font-caption);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+html[data-athlys-brand] :is(#athlys, #club-app) .assistant-msg.user > :is(span, b) { color: var(--neutral-300) !important; }
+html[data-athlys-brand] :is(#athlys, #club-app) .assistant-msg .athlys-assistant-reply {
+  margin: 0;
+  padding: 0;
+  background: transparent !important;
+  color: inherit !important;
+  font-size: var(--font-small);
+  line-height: 1.5;
+}
+html[data-athlys-brand] :is(#athlys, #club-app) :is(.assistant-sources a, #club-assistant-replies a) {
+  color: var(--color-text) !important;
+  text-decoration: underline;
+}
+html[data-athlys-brand] :is(#athlys, #club-app) :is(.assistant-panel textarea, #club-question) { border-radius: var(--radius-full) !important; }
+html[data-athlys-brand] :is(#athlys, #club-app) .athlys-typing-dots { color: var(--neutral-400); }
+html[data-athlys-brand] :is(#athlys, #club-app) .athlys-typing-dots i { animation-duration: 1.2s; }
+html[data-athlys-brand] :is(#athlys, #club-app) .athlys-reply-revealing > span[aria-hidden="true"]::after {
+  width: 2px; background: var(--typing-caret); animation: athlys-caret 1.06s steps(1) infinite;
+}
+html[data-athlys-brand] .assistant-msg.user .athlys-reply-revealing > span[aria-hidden="true"]::after { background: var(--athlys-lime); }
+@keyframes athlys-caret { 50% { opacity: 0; } }
+
+html[data-athlys-brand] .athlys-auth-loader { background: var(--athlys-navy) !important; color: var(--athlys-white) !important; }
+html[data-athlys-brand] .athlys-auth-loader__frame { background: transparent; box-shadow: none; }
+html[data-athlys-brand] .athlys-auth-loader__brand { display: block; width: 96px; height: 96px; margin-inline: auto; filter: none; }
+
+@media (max-width: 820px) {
+  html[data-athlys-brand] { --target: 48px; --font-h1: 2rem; --font-h2: 1.625rem; --font-h3: 1.375rem; --font-h4: 1.125rem; }
+  html[data-athlys-brand] :is(#athlys, #club-app) p { max-inline-size: 50ch; }
+  html[data-athlys-brand] :is(#athlys, #club-app) :is(.card, .metric, .panel, .person-card) { padding: var(--space-4); }
+  html[data-athlys-brand] :is(#athlys, #club-app) :is(.main, .content) { padding-bottom: calc(var(--space-24) + env(safe-area-inset-bottom)) !important; }
+  html[data-athlys-brand] .topbar .brand { min-width: 0; }
+  html[data-athlys-brand] .topbar .athlys-brand-lockup { max-inline-size: min(104px, 27vw); }
+  html[data-athlys-brand]:not([data-theme="dark"]) body[data-app="athlete"] #athlys .topbar {
+    --component-text: var(--athlys-navy);
+    --component-secondary: var(--neutral-600);
+    background: var(--athlys-white) !important;
+    color: var(--athlys-navy) !important;
+    border-color: var(--neutral-200) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-athlys-brand] :is(#athlys, #club-app) *,
+  html[data-athlys-brand] :is(#athlys, #club-app) *::before,
+  html[data-athlys-brand] :is(#athlys, #club-app) *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.athlys-auth-loader__meter { display: block; margin: var(--space-4) auto 0; width: var(--space-24); height: var(--space-1); accent-color: var(--athlys-lime); }
+.club-shortcuts { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-block: var(--space-4); }
+
+html[data-athlys-brand] :is(#athlys, #club-app) .offline-banner {
+  position: sticky;
+  top: 0;
+  z-index: 121;
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--font-small);
+}
+
+html[data-athlys-brand] :is(#athlys, #club-app) :is(.desktop-search, .mobile-role-switch, .club-pill, .role-chip) {
+  background: transparent !important;
+  color: var(--component-text, var(--color-text)) !important;
+  border-color: var(--component-secondary, var(--color-border)) !important;
+  box-shadow: none !important;
+}
+
+html[data-athlys-brand] :is(#athlys, #club-app) :is(.chat-msg, .chat-contact, .scale-option, .form-grid label, .list-row, .team-athlete) {
+  color: var(--color-text-body);
+}
+
+@media (max-width: 420px) {
+  html[data-athlys-brand] :is(#athlys, #club-app) .topbar .athlys-brand-lockup { max-inline-size: min(88px, 23vw); }
+  html[data-athlys-brand] #club-app :is(.club-pill, .topbar .avatar) { display: none; }
+  html[data-athlys-brand] #athlys .topbar .head-actions { gap: var(--space-1); }
+}
+
+html[data-athlys-brand] :is(#athlys, #club-app) * { font-family: var(--font-sans) !important; }
+
+html[data-athlys-brand] #athlys section.card.coach-week-card {
+  background: var(--color-surface) !important;
+  color: var(--color-text-body) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius-lg) !important;
+  margin: var(--space-4) 0 !important;
+  box-shadow: none !important;
+}
+html[data-athlys-brand] #athlys section.card.coach-week-card :is(.card-head h2, .pulse-head h3, .pulse-grid b, .pulse-alerts b, .pulse-footer button) {
+  color: var(--color-text) !important;
+}
+html[data-athlys-brand] #athlys section.card.coach-week-card :is(.pulse-head small, .pulse-period, .pulse-grid small, .pulse-footer, .pulse-alerts span) {
+  color: var(--color-text-secondary) !important;
+}
+html[data-athlys-brand] #athlys section.card.coach-week-card :is(.pulse-grid > div, .pulse-alerts > div) {
+  background: var(--color-surface-muted) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius-md) !important;
+}
+html[data-athlys-brand] #athlys section.card.coach-week-card .pulse-grid i { background: var(--color-border) !important; }
+html[data-athlys-brand] #athlys section.card.coach-week-card .pulse-grid em { background: var(--color-primary) !important; }
+
+html[data-athlys-brand] #athlys .sidebar-workspace b { color: var(--athlys-white) !important; }
+html[data-athlys-brand] #athlys .sidebar-emblem img { width: 32px; height: 32px; filter: none; }
+html[data-athlys-brand] #athlys .assistant-launch {
+  background: var(--athlys-navy) !important;
+  color: var(--athlys-white) !important;
+  border: 1px solid var(--navy-border) !important;
+  border-radius: var(--radius-full) !important;
+  box-shadow: none !important;
+}
+html[data-athlys-brand] #athlys .assistant-launch span { background: transparent !important; color: var(--athlys-cyan) !important; }
+html[data-athlys-brand] #athlys .hero > div { border-inline-start-color: var(--color-border); }
+
+@media (min-width: 821px) {
+  html[data-athlys-brand] body:not(.athlys-sidebar-collapsed) #athlys .layout {
+    grid-template-columns: var(--athlys-rail) minmax(0, 1fr) !important;
+  }
+}
+
+@media (max-width: 820px) {
+  html[data-athlys-brand] :is(#athlys, #club-app) .mobile-nav {
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    padding: var(--space-1) var(--space-2) env(safe-area-inset-bottom);
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
+
+html[data-athlys-brand] body.athlys-club-app #club-app .topbar {
+  background: var(--athlys-navy) !important;
+  color: var(--athlys-white) !important;
+  border-color: var(--navy-border) !important;
+}
+html[data-athlys-brand] #athlys .hero > div {
+  background: var(--color-surface-muted) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius-lg) !important;
+}
+html[data-athlys-brand] #athlys section.card.coach-week-card .coach-pulse {
+  border: 0 !important;
+  padding: 0;
+}
+html[data-athlys-brand] :is(#athlys, #club-app) :is(.heading > div > small, .eyebrow, .kicker) {
+  font-size: var(--font-caption) !important;
+  color: var(--color-text-secondary) !important;
+}
+html[data-athlys-brand] :is(#athlys, #club-app) :is(.auth-brand, .auth-visual) :is(.eyebrow, small) {
+  color: var(--neutral-300) !important;
+}
+html[data-athlys-brand] :is(#athlys, #club-app) .metric small { font-size: var(--font-small); }
+
+@media (max-width: 360px) {
+  html[data-athlys-brand] #athlys .topbar .mobile-role-switch { display: none; }
+}
+
+/* Dashboard hierarchy shared by the athlete, coach and club workspaces. */
+html[data-athlys-brand] :is(#athlys, #club-app) .workspace-overview {
+  --component-text: var(--athlys-white);
+  --component-secondary: var(--neutral-300);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: var(--space-8);
+  margin: 0 0 var(--space-6);
+  background: var(--athlys-navy) !important;
+  color: var(--athlys-white) !important;
+  border: 1px solid var(--navy-border);
+  border-radius: var(--radius-lg);
+}
+
+html[data-athlys-brand] :is(#athlys, #club-app) .workspace-photo::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 35%;
+  background: url("/assets/brand/track-editorial.webp") 73% 53% / cover no-repeat !important;
+  mask-image: linear-gradient(90deg, transparent, #000 43%);
+}
+.workspace-intro { min-width: 0; max-width: 38rem; }
+.workspace-intro :is(time, .workspace-date) {
+  display: block;
+  color: var(--component-secondary);
+  font-size: var(--font-caption);
+  font-weight: 600;
+  margin: 0 0 var(--space-2);
+}
+.workspace-intro h1 { margin: 0; overflow-wrap: anywhere; }
+.workspace-intro > p:not(.workspace-date) {
+  margin: var(--space-2) 0 0;
+  color: var(--component-secondary);
+  font-size: var(--font-body);
+}
+.workspace-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-5); }
+html[data-athlys-brand] :is(#athlys, #club-app) .workspace-actions .btn {
+  background: transparent !important;
+  color: var(--athlys-white) !important;
+  border: 1px solid var(--neutral-400) !important;
+  text-align: center;
+}
+html[data-athlys-brand] :is(#athlys, #club-app) .workspace-actions :is(.primary, .btn-primary) {
+  background: var(--athlys-lime) !important;
+  color: var(--athlys-navy) !important;
+  border-color: var(--athlys-lime) !important;
+}
+html[data-athlys-brand] :is(#athlys, #club-app) .workspace-actions :is(.primary, .btn-primary):hover {
+  background: var(--lime-hover) !important;
+}
+html[data-athlys-brand] :is(#athlys, #club-app) .workspace-overview :focus-visible {
+  outline-color: var(--athlys-cyan) !important;
+}
+
+.workspace-calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+  margin: var(--space-1) 0 var(--space-5);
+}
+.workspace-calendar li {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-width: 0;
+  gap: var(--space-1);
+  padding-block: var(--space-2);
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+.workspace-calendar li.is-today { border-color: var(--color-info); background: var(--color-info-bg); }
+.workspace-calendar li small, .workspace-calendar li span { font-size: var(--font-caption); }
+.workspace-calendar li span { color: var(--color-text-secondary); }
+.workspace-calendar li span.has-event { font-weight: 700; color: var(--color-text); }
+.workspace-next { display: grid; gap: var(--space-1); margin-block: var(--space-3); }
+.workspace-next strong { font-size: var(--font-h4); line-height: 1.3; }
+.workspace-next :is(small, span) { color: var(--neutral-300); font-size: var(--font-small); }
+.workspace-readiness { display: grid; justify-items: center; }
+.workspace-readiness .athlys-readiness svg { width: 8rem; }
+.workspace-license { display: grid; justify-items: start; gap: var(--space-2); }
+.workspace-license p { margin: 0; color: var(--color-text-secondary); }
+.workspace-license > strong { font-size: var(--font-h2); line-height: 1.15; }
+.workspace-license strong small { font-size: var(--font-small); font-weight: 500; }
+.workspace-license progress { width: 100%; height: var(--space-2); accent-color: var(--color-info); }
+
+html[data-athlys-brand] :is(#athlys, #club-app) .workspace-kpis { margin: 0 0 var(--space-6); gap: var(--space-3); }
+html[data-athlys-brand] :is(#athlys, #club-app) .workspace-kpis .metric {
+  position: relative;
+  min-height: 7rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--space-1);
+}
+html[data-athlys-brand] :is(#athlys, #club-app) .workspace-kpis .metric > small {
+  padding-inline-end: var(--space-6);
+  color: var(--color-text-secondary);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+.workspace-metric-icon {
+  position: absolute;
+  inset: var(--space-4) var(--space-4) auto auto;
+  display: grid;
+  place-items: center;
+  inline-size: var(--space-6);
+  block-size: var(--space-6);
+  color: var(--color-info);
+}
+.workspace-metric-icon svg { inline-size: 1.125rem; block-size: 1.125rem; }
+.workspace-section-grid {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
+  gap: var(--space-4);
+  margin-block: var(--space-4);
+}
+.workspace-section-grid > div { min-width: 0; }
+.workspace-section-grid .card + .card { margin-top: var(--space-4); }
+.workspace-athlete-details > .card { margin: 0 !important; }
+.workspace-week-kpis { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); margin: 0; }
+html[data-athlys-brand] #athlys .assistant-panel form.assistant-draft {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+}
+html[data-athlys-brand] #athlys .assistant-draft .form-grid { margin: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html[data-athlys-brand] #athlys .assistant-draft label { min-width: 0; margin: 0; }
+html[data-athlys-brand] #athlys .assistant-draft label input { width: 100%; padding-inline: var(--space-2); }
+html[data-athlys-brand] #athlys .assistant-draft > div:last-child { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.workspace-section-grid .list-row { gap: var(--space-3); }
+html[data-athlys-brand] #athlys .workspace-section-grid .list-row > :is(.date-box, .symbol) {
+  flex: 0 0 var(--space-12);
+  background: var(--color-info-bg) !important;
+  color: var(--color-text);
+}
+html[data-athlys-brand] #athlys .workspace-subheading {
+  color: var(--color-text-secondary) !important;
+  font-size: var(--font-small) !important;
+  margin-block: var(--space-4) var(--space-2);
+}
+.workspace-chart-caption { color: var(--color-text-secondary); font-size: var(--font-small); margin: 0; }
+.workspace-load-chart {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-2);
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+}
+.workspace-load-chart li { display: grid; justify-items: center; gap: var(--space-1); min-width: 0; }
+.workspace-load-chart li b { font-size: var(--font-caption); }
+.workspace-load-track {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  height: 5.5rem;
+  width: min(100%, var(--space-10));
+  background: var(--color-surface-muted);
+  border-radius: var(--radius-sm);
+}
+.workspace-load-track i {
+  width: 100%;
+  height: var(--load);
+  border-radius: var(--radius-sm);
+  background: var(--color-info);
+}
+
+html[data-athlys-brand] :is(#athlys, #club-app) :is(.card-head, .panel-head) {
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+html[data-athlys-brand] :is(#athlys, #club-app) :is(.data-table th, .athlys-chart-values th) {
+  background: var(--color-surface-muted) !important;
+  color: var(--color-text) !important;
+}
+html[data-athlys-brand] :is(#athlys, #club-app) :is(.data-table td, .data-table th, .athlys-chart-values td, .athlys-chart-values th) {
+  padding: var(--space-3);
+  font-size: var(--font-small);
+}
+html[data-athlys-brand] :is(#athlys, #club-app) :is(.table-wrap, .table-scroll) {
+  overflow-x: auto;
+  max-width: 100%;
+}
+html[data-athlys-brand] :is(#athlys, #club-app) :is(.data-table tbody tr:hover, .list-row:hover, .roster-row:hover) {
+  background: var(--color-surface-muted);
+}
+html[data-athlys-brand] #athlys .assistant-panel > header {
+  background: var(--color-surface);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+html[data-athlys-brand] #athlys .assistant-panel > form { padding: var(--space-2) var(--space-3); }
+html[data-athlys-brand] #athlys .assistant-panel textarea { min-height: 48px !important; }
+html[data-athlys-brand] #athlys .assistant-welcome {
+  display: grid;
+  grid-template-columns: var(--space-8) 1fr;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+html[data-athlys-brand] #athlys .assistant-welcome p { grid-column: 2; margin: 0; color: var(--color-text-secondary); }
+html[data-athlys-brand] #athlys .assistant-welcome .assistant-orb {
+  display: grid;
+  place-items: center;
+  background: var(--color-surface-muted);
+  color: var(--color-info);
+  border-radius: var(--radius-md);
+}
+
+@media (max-width: 820px) {
+  html[data-athlys-brand] :is(#athlys, #club-app) .workspace-overview {
+    padding: var(--space-5);
+    margin-block-end: var(--space-4);
+  }
+  .workspace-section-grid { grid-template-columns: minmax(0,1fr); }
+  .workspace-calendar { gap: var(--space-1); }
+  .workspace-calendar li { padding-block: var(--space-2); }
+  .workspace-readiness .athlys-readiness svg { width: 8.5rem; }
+  html[data-athlys-brand] :is(#athlys, #club-app) .workspace-photo::before { inset-inline-start: 12%; opacity: .32; }
+  html[data-athlys-brand] :is(#athlys, #club-app) .workspace-kpis { margin-block-end: var(--space-4); }
+  html[data-athlys-brand] :is(#athlys, #club-app) .workspace-kpis .metric { padding: var(--space-3); }
+  html[data-athlys-brand] :is(#athlys, #club-app) .workspace-kpis .metric > small { padding-inline-end: 0; }
+  .workspace-metric-icon { display: none; }
+}
+
+html[data-athlys-brand] #athlys:has(.workspace-overview) .desktop-create { display: none !important; }
+.workspace-license progress::-webkit-progress-bar { background: var(--color-border); border-radius: var(--radius-full); }
+.workspace-license progress::-webkit-progress-value { background: var(--color-info); border-radius: var(--radius-full); }
+.workspace-license progress::-moz-progress-bar { background: var(--color-info); border-radius: var(--radius-full); }
+html[data-athlys-brand] #athlys .assistant-privacy {
+  padding-inline: var(--space-3);
+  color: var(--color-text-secondary) !important;
+}
+
+.workspace-location { display: none; }
+.workspace-rail-header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--space-12);
+  gap: var(--space-2);
+  padding-inline: var(--space-2);
+}
+.workspace-rail-lockup { width: 8.75rem; height: auto; }
+.workspace-rail-symbol { display: none; width: var(--space-8); height: var(--space-8); }
+.athlys-sidebar-collapsed .workspace-rail-header { display: grid; justify-items: center; justify-content: center; }
+.athlys-sidebar-collapsed .workspace-rail-lockup { display: none; }
+.athlys-sidebar-collapsed .workspace-rail-symbol { display: block; }
+html[data-athlys-brand] :is(#athlys, #club-app) .workspace-rail-header .athlys-sidebar-toggle {
+  width: var(--target);
+  min-width: var(--target);
+  padding: 0;
+  justify-content: center;
+  font-size: var(--font-body) !important;
+}
+html[data-athlys-brand] :is(#athlys, #club-app) :is(.club-ident, .sidebar-workspace) {
+  min-height: auto;
+  margin: var(--space-2) 0 var(--space-4);
+  padding: var(--space-2) var(--space-3) var(--space-3);
+  border-color: var(--navy-border);
+}
+html[data-athlys-brand] :is(#athlys, #club-app) :is(.club-ident, .sidebar-workspace) small {
+  font-size: var(--font-caption);
+  font-weight: 600;
+  letter-spacing: normal;
+}
+#club-app .club-ident b {
+  font: 600 var(--font-small) / 1.4 var(--font-sans);
+  letter-spacing: normal;
+}
+html[data-athlys-brand] body.athlys-sidebar-collapsed :is(#athlys, #club-app) :is(.sidebar-workspace, .club-ident) {
+  display: none !important;
+}
+.workspace-search-icon {
+  box-sizing: border-box;
+  inline-size: .75rem;
+  block-size: .75rem;
+  flex: none;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  position: relative;
+  margin-inline-end: var(--space-1);
+}
+.workspace-search-icon::after {
+  content: "";
+  position: absolute;
+  inset: auto auto -.2rem 85%;
+  inline-size: .33rem;
+  block-size: 1.5px;
+  background-color: currentColor;
+  transform: rotate(45deg);
+  transform-origin: left;
+}
+html[data-athlys-brand] :is(#athlys, #club-app) :is(.list-row, .roster-row) b { font-size: var(--font-small); }
+html[data-athlys-brand] :is(#athlys, #club-app) :is(.list-row, .roster-row) small { font-size: var(--font-caption); }
+html[data-athlys-brand] :is(#athlys, #club-app) :is(.card, .panel) > :is(.card-head, .panel-head) {
+  margin-bottom: var(--space-4);
+}
+html[data-athlys-brand] :is(#athlys, #club-app) .empty {
+  background: var(--color-surface-muted) !important;
+  padding: var(--space-5);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+}
+html[data-athlys-brand] #club-app .club-table-summary { min-width: 0; }
+#club-app .club-table-person strong { font-size: var(--font-small); }
+#club-app .club-table-person small { font-size: var(--font-caption); overflow-wrap: anywhere; }
+html[data-athlys-brand] #club-app .data-table th {
+  font-size: var(--font-caption);
+  letter-spacing: .06em;
+}
+html[data-athlys-brand] #club-app .data-table :is(.status, .person-type) {
+  font-size: var(--font-caption);
+  white-space: normal;
+}
+html[data-athlys-brand] #club-app .topbar :is(#theme-toggle, #reload) { font-size: var(--font-h4) !important; }
+html[data-athlys-brand] #athlys .auth-card :is(label, .auth-card__intro, .auth-card__foot small) {
+  color: var(--color-text-secondary);
+  font-size: var(--font-small);
+}
+html[data-athlys-brand] #athlys .auth-card :is(.text-action, .auth-password-toggle) {
+  color: var(--color-text) !important;
+}
+html[data-athlys-brand] #athlys .auth-card .text-action { text-decoration: underline; text-underline-offset: .2em; }
+html[data-athlys-brand] #athlys .auth-card .auth-tabs {
+  background: var(--color-surface-muted) !important;
+  border-color: var(--color-border);
+}
+html[data-athlys-brand] #athlys .auth-card .auth-tabs button {
+  color: var(--color-text-secondary);
+}
+html[data-athlys-brand] #athlys .auth-card .auth-tabs button.active {
+  color: var(--color-text);
+  background: var(--color-surface) !important;
+  border-color: var(--color-border-strong);
+  box-shadow: none;
+}
+html[data-athlys-brand] #athlys .auth-layout:has(.auth-brand)::before,
+html[data-athlys-brand] #athlys .auth-layout:has(.auth-brand)::after { content: none; }
+
+@media (min-width: 821px) {
+  html[data-athlys-brand] body[data-app] { --athlys-sidebar-width: var(--athlys-rail); }
+  html[data-athlys-brand] body[data-app].athlys-sidebar-collapsed { --athlys-sidebar-width: 72px; }
+  html[data-athlys-brand] #athlys .topbar,
+  html[data-athlys-brand] body.athlys-club-app #club-app .topbar {
+    --component-text: var(--color-text);
+    --component-secondary: var(--color-text-secondary);
+    background: var(--color-surface) !important;
+    color: var(--color-text) !important;
+    border-color: var(--color-border) !important;
+    height: var(--space-16);
+    gap: var(--space-4);
+    padding-inline: var(--space-6);
+  }
+  html[data-athlys-brand] #athlys .topbar > .brand {
+    display: flex !important;
+    width: auto;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+  }
+  html[data-athlys-brand] #athlys .topbar .brand img { display: none !important; }
+  html[data-athlys-brand] #athlys .topbar .mobile-quick-icon { display: none !important; }
+  .workspace-location {
+    display: block;
+    flex: none;
+    color: var(--color-text);
+    font-size: var(--font-small);
+    font-weight: 700;
+  }
+  html[data-athlys-brand] #club-app .topbar { justify-content: space-between; }
+  html[data-athlys-brand] #club-app .topbar .club-pill { display: none; }
+  html[data-athlys-brand] #athlys .topbar .desktop-search {
+    flex: 0 1 28rem;
+    min-width: 8.5rem;
+    height: var(--target);
+    border-color: var(--color-border) !important;
+    border-radius: var(--radius-md) !important;
+    background: var(--color-surface-muted) !important;
+    color: var(--color-text-secondary) !important;
+  }
+  html[data-athlys-brand] #athlys .desktop-search input {
+    min-height: 0 !important;
+    height: 2rem;
+    border: 0 !important;
+    padding: 0;
+    color: var(--color-text) !important;
+    background: transparent !important;
+    font-size: var(--font-small) !important;
+    box-shadow: none;
+    outline: 0 !important;
+  }
+  html[data-athlys-brand] #athlys .desktop-search:focus-within { outline: 2px solid var(--color-focus); }
+  html[data-athlys-brand] :is(#athlys, #club-app) .topbar :is(.icon-btn, .profile-btn, .mobile-quick-icon) {
+    border-color: var(--color-border) !important;
+    color: var(--color-text) !important;
+  }
+  html[data-athlys-brand] :is(#athlys, #club-app) .topbar :focus-visible { outline-color: var(--color-focus) !important; }
+  html[data-athlys-brand] #athlys .topbar .mobile-role-switch {
+    background: var(--color-surface-muted) !important;
+    border-color: var(--color-border) !important;
+    border-radius: var(--radius-md) !important;
+    padding: var(--space-1);
+  }
+  html[data-athlys-brand] #athlys .topbar .mobile-role-switch button {
+    color: var(--color-text-secondary) !important;
+    border: 0 !important;
+    border-radius: var(--radius-sm) !important;
+  }
+  html[data-athlys-brand] #athlys .topbar .mobile-role-switch button.active {
+    color: var(--color-on-primary) !important;
+    background: var(--color-primary) !important;
+    opacity: 1;
+  }
+  html[data-athlys-brand] body[data-app] #athlys .layout { padding-top: var(--space-16); }
+  html[data-athlys-brand] body[data-app] #athlys .main {
+    height: calc(100dvh - var(--space-16));
+    padding: var(--space-6) clamp(var(--space-5), 3vw, var(--space-10)) var(--space-16) !important;
+  }
+  html[data-athlys-brand] #club-app .content {
+    margin-top: var(--space-16);
+    padding: var(--space-6) clamp(var(--space-5), 3vw, var(--space-10)) var(--space-16) !important;
+  }
+  html[data-athlys-brand] #club-app .athlys-workspace-search {
+    min-height: var(--target);
+    width: auto;
+    margin: 0;
+    padding-inline: var(--space-3);
+    background: var(--color-surface-muted);
+  }
+  html[data-athlys-brand] #athlys .auth-layout:has(.auth-brand),
+  html[data-athlys-brand] #club-app .auth-visual {
+    background: var(--athlys-navy) url("/assets/brand/track-editorial.webp") center / cover no-repeat !important;
+  }
+  html[data-athlys-brand] #athlys .auth-layout .auth-brand,
+  html[data-athlys-brand] #club-app .auth-visual .auth-brand { background: transparent !important; }
+  html[data-athlys-brand] #athlys .auth-layout .auth-brand h1 { max-width: 27rem; }
+  html[data-athlys-brand] #athlys .auth-brand .auth-brand__lockup { width: 10rem !important; height: auto !important; }
+}
+
+@media (min-width: 821px) and (max-width: 980px) {
+  html[data-athlys-brand] #athlys .topbar > .brand { display: none !important; }
+  .workspace-section-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 820px) {
+  html[data-athlys-brand], html[data-athlys-brand] body { min-width: 0; }
+  html[data-athlys-brand] :is(#athlys, #club-app) .mobile-nav {
+    min-height: calc(var(--space-16) + env(safe-area-inset-bottom));
+  }
+  html[data-athlys-brand] :is(#athlys, #club-app) .mobile-nav button { min-height: 48px; }
+  html[data-athlys-brand] #athlys .desktop-search { display: none !important; }
+  html[data-athlys-brand] #athlys .auth-layout:has(.auth-brand) { background: var(--athlys-navy) !important; }
+  html[data-athlys-brand] #athlys .auth-layout .auth-brand { background: transparent !important; }
+  html[data-athlys-brand] #athlys .auth-layout .auth-brand__copy { text-align: left; }
+  html[data-athlys-brand] #athlys aside.assistant .assistant-panel {
+    position: fixed !important;
+    inset: calc(var(--space-16) + env(safe-area-inset-top)) 0 calc(var(--space-16) + env(safe-area-inset-bottom)) !important;
+    width: auto !important;
+    height: auto !important;
+    max-height: none !important;
+    border-radius: 0 !important;
+  }
+  html[data-athlys-brand] #athlys .assistant-panel .assistant-content { min-height: 0; }
+  html[data-athlys-brand] #club-app .topbar { position: sticky; inset-inline: 0; }
+  html[data-athlys-brand] #club-app .content { margin-inline: auto; }
+  html[data-athlys-brand] #club-app .sidebar { display: none !important; }
+  html[data-athlys-brand] #club-app .content { width: 100%; height: auto; margin-top: 0; overflow: visible; }
+  html[data-athlys-brand] #club-app .topbar .brand { display: flex; }
+  html[data-athlys-brand] #club-app .mobile-nav { display: grid !important; }
+  html[data-athlys-brand] #club-app .table-wrap { overflow: visible; border: 0; background: transparent; }
+  html[data-athlys-brand] #club-app .data-table { display: block; min-width: 0; }
+  html[data-athlys-brand] #club-app .data-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  html[data-athlys-brand] #club-app .data-table tbody { display: grid; gap: var(--space-3); }
+  html[data-athlys-brand] #club-app .data-table tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+  }
+  html[data-athlys-brand] #club-app .data-table td { padding: 0; border: 0; }
+  html[data-athlys-brand] #club-app .data-table td[data-label]::before {
+    display: block;
+    content: attr(data-label);
+    font-size: var(--font-caption);
+    color: var(--color-text-secondary);
+    margin-block-end: var(--space-1);
+  }
+  html[data-athlys-brand] #club-app .data-table :is(.club-table-person, .club-table-actions) {
+    grid-column: 1 / -1;
+  }
+  html[data-athlys-brand] #club-app .data-table td strong { font-size: var(--font-body); }
+  .workspace-actions { margin-top: var(--space-3); }
+  html[data-athlys-brand] :is(#athlys, #club-app) .workspace-actions .btn { padding-inline: var(--space-3); }
+}
+
+@media (min-width: 701px) and (max-width: 820px) {
+  html[data-athlys-brand] :is(#athlys, #club-app) .mobile-nav {
+    position: fixed;
+    z-index: 60;
+    display: grid !important;
+  }
+  html[data-athlys-brand] :is(#athlys, #club-app) .mobile-nav button {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+  }
+  html[data-athlys-brand] #athlys .sidebar { display: none !important; }
+  html[data-athlys-brand] body[data-app] #athlys .topbar {
+    position: sticky !important;
+    inset-inline: 0;
+    justify-content: space-between;
+    height: var(--space-16);
+  }
+  html[data-athlys-brand] body[data-app] #athlys .topbar > .brand { display: flex !important; }
+  html[data-athlys-brand] body[data-app] #athlys .layout,
+  html[data-athlys-brand] body[data-app] #athlys .main {
+    width: 100%;
+    margin: 0;
+    height: auto;
+    overflow: visible;
+  }
+  html[data-athlys-brand] body[data-app] #athlys .layout { padding-top: 0; }
+}
