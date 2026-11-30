@@ -45,6 +45,26 @@ sw=(out/"sw.js").read_text()
 required=set(re.findall(r'(?:src|href)="/([^"?]+)(?:\?[^"]*)?"',html))
 required.update(re.findall(r'^\s*"/([^"?]+)(?:\?[^"]*)?",?\s*$',sw,re.M))
 required.update(["assets/fonts/inter-latin-ext-wght-normal.woff2","assets/fonts/inter-latin-wght-normal.woff2","assets/brand/track-editorial.webp","assets/brand/icons.svg","assets/brand/symbol-free.svg","athlys-brand.css","app.js","mobile.html","mobile.webmanifest","athlys-cycle-mobile.js","athlys-nutrition-mobile.js","assets/brand/lockup-horizontal.svg","assets/brand/lockup-horizontal-inverse.svg"])
+# Restore Inter from the pinned, publicly licensed Fontsource package, never from a different app.
+import tarfile
+fontroot=out/"assets/fonts"
+fontroot.mkdir(parents=True,exist_ok=True)
+fontnames=["inter-latin-ext-wght-normal.woff2","inter-latin-wght-normal.woff2"]
+if any(not (fontroot/n).is_file() for n in fontnames):
+    metadata_url="https://registry.npmjs.org/@fontsource-variable%2finter/5.2.8"
+    with urllib.request.urlopen(metadata_url,timeout=40) as response: metadata=json.load(response)
+    assert metadata["name"]=="@fontsource-variable/inter" and metadata["version"]=="5.2.8"
+    tarurl=metadata["dist"]["tarball"]
+    assert tarurl.startswith("https://registry.npmjs.org/@fontsource-variable/inter/-/")
+    with urllib.request.urlopen(tarurl,timeout=60) as response: fonttar=response.read()
+    assert "sha512-"+base64.b64encode(hashlib.sha512(fonttar).digest()).decode()==metadata["dist"]["integrity"],"Font package integrity"
+    with tarfile.open(fileobj=io.BytesIO(fonttar),mode="r:gz") as package:
+        for n in fontnames:
+            data=package.extractfile("package/files/"+n).read()
+            assert data[:4]==b"wOF2" and len(data)>1000,"Invalid WOFF2"
+            (fontroot/n).write_bytes(data)
+        license_data=package.extractfile("package/LICENSE").read()
+        (fontroot/"LICENSE").write_bytes(license_data)
 missing=sorted(p for p in required if not (out/p).is_file())
 assert not missing,"Missing web runtime files: "+", ".join(missing)
 for p in out.rglob("*"):
