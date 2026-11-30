@@ -1,0 +1,2 @@
+# Athlys mobile V52 public beta distribution
+Client runtime overlay from Athlys2 commit 632857082cba4bbba0eca107407b4d2f74f5b6eb (V52). The baseline is an already distributed, checksum-verified V10 APK. No private repository checkout, research data, server source, or credentials are distributed. Staging Supabase public anon key only; nutrition vision disabled. The build fails closed if required assets are missing. Browser-only static hosting, no server functions. Not a production data migration or a complete scientific release.

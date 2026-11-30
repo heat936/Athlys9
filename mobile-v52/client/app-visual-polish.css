@@ -1,0 +1,1016 @@
+/* Athlys application visual refinement
+   Shared by Coach, Athlete, PWA, Android WebView, Electron and Club.
+   Visual-only layer: no interaction, data or permission rules are changed. */
+
+/* Warm light theme: the same paper, navy and blue language as the public showcase. */
+:root[data-theme="light"] {
+  --athlys-bg: #F3F0EC;
+  --athlys-surface: #FBF9F4;
+  --athlys-surface-raised: #EAE4D9;
+  --athlys-surface-soft: #F7F4EE;
+  --athlys-text: #13213c;
+  --athlys-text-soft: #40516A;
+  --athlys-muted: #536477;
+  --athlys-soft: #5D6B7C;
+  --athlys-line: rgba(19, 33, 60, .13);
+  --athlys-line-strong: rgba(20, 126, 153, .34);
+  --athlys-blue: #12677E;
+  --athlys-green: #476B1D;
+  --athlys-orange: #A0521C;
+  --athlys-shadow: 0 10px 28px rgba(19, 33, 60, .07);
+  --athlys-shadow-hover: 0 16px 34px rgba(19, 33, 60, .11);
+}
+
+/* Coach / Athlete workspace */
+#athlys {
+  background: var(--athlys-bg, var(--bg));
+  color: var(--athlys-text, var(--text));
+  font-family: "DM Sans", "Manrope", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#athlys .topbar {
+  background: rgba(19, 33, 60, .94);
+  border-bottom: 1px solid rgba(227, 222, 213, .15);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, .10);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+#athlys .sidebar {
+  background: linear-gradient(180deg, #172945 0%, #13213c 62%, #101D34 100%);
+  border-right: 1px solid rgba(227, 222, 213, .14);
+}
+
+#athlys .sidebar-group > small,
+#athlys .sidebar-bottom .logout,
+#athlys .sidebar-status {
+  color: var(--athlys-soft);
+}
+
+#athlys .sidebar-group button,
+#athlys .sidebar-bottom .logout {
+  min-height: 42px;
+  border-radius: 11px;
+  transition: background .16s ease, color .16s ease;
+}
+
+#athlys .sidebar-group button:hover,
+#athlys .sidebar-bottom .logout:hover {
+  background: rgba(243, 240, 236, .07);
+  color: #F3F0EC;
+}
+
+#athlys .sidebar-group button.active {
+  background: rgba(36, 211, 238, .12);
+  color: #F3F0EC;
+  box-shadow: inset 3px 0 #24D3EE;
+}
+
+#athlys .sidebar-group button.active i {
+  color: #24D3EE;
+}
+
+:root[data-theme="light"] #athlys .topbar {
+  background: rgba(243, 240, 236, .96);
+  border-bottom-color: rgba(19, 33, 60, .12);
+  color: #13213c;
+}
+
+:root[data-theme="light"] #athlys .sidebar {
+  background: linear-gradient(180deg, #FBF9F4 0%, #F3F0EC 100%);
+  border-right-color: rgba(19, 33, 60, .12);
+}
+
+:root[data-theme="light"] #athlys .sidebar-group button,
+:root[data-theme="light"] #athlys .sidebar-bottom .logout {
+  color: #536477;
+}
+
+:root[data-theme="light"] #athlys .sidebar-group button:hover,
+:root[data-theme="light"] #athlys .sidebar-bottom .logout:hover {
+  background: #EAE4D9;
+  color: #13213c;
+}
+
+:root[data-theme="light"] #athlys .sidebar-group button.active {
+  background: rgba(20, 126, 153, .10);
+  color: #13213c;
+  box-shadow: inset 3px 0 #147E99;
+}
+
+:root[data-theme="light"] #athlys .sidebar-group button.active i {
+  color: #147E99;
+}
+
+#athlys .card,
+#athlys .metric,
+#athlys .modal,
+#athlys .assistant-panel,
+#athlys .health-provider,
+#athlys .athlys-template,
+#athlys .surface-card,
+#athlys .team-profile,
+#athlys .coach-pulse {
+  background: var(--athlys-surface, var(--surface)) !important;
+  color: var(--athlys-text, var(--text));
+  border: 1px solid var(--athlys-line, var(--line));
+  border-radius: 18px;
+  box-shadow: var(--athlys-shadow, var(--shadow));
+}
+
+#athlys .card {
+  padding: clamp(16px, 1.8vw, 22px);
+}
+
+#athlys .metric {
+  background: var(--athlys-surface-raised, var(--surface2)) !important;
+  border-radius: 16px;
+  box-shadow: none;
+}
+
+#athlys .metric b {
+  color: var(--athlys-text, var(--text));
+  letter-spacing: -.045em;
+}
+
+#athlys .hero > div {
+  background: linear-gradient(135deg, #1B2D4C 0%, #223755 100%);
+  border: 1px solid rgba(227, 222, 213, .14);
+  border-radius: 19px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .13);
+}
+
+#athlys .hero > div:first-child > b,
+#athlys .hero h2 {
+  color: #F3F0EC;
+}
+
+#athlys .avatar {
+  background: rgba(36, 211, 238, .14);
+  color: #24D3EE;
+  border: 1px solid rgba(36, 211, 238, .22);
+}
+
+#athlys .role-tag {
+  color: var(--athlys-blue);
+  border-color: var(--athlys-line);
+  background: rgba(36, 211, 238, .06);
+}
+
+#athlys .btn,
+#athlys button.btn {
+  min-height: 42px;
+  padding: 10px 15px;
+  border-radius: 12px;
+  font-weight: 750;
+  transition: transform .16s ease, background .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+
+#athlys .btn.primary,
+#athlys .btn-primary,
+#athlys .primary-action,
+#athlys .chat-composer .btn,
+#athlys .auth-card .btn.primary {
+  background: #24D3EE !important;
+  color: #13213c !important;
+  border-color: #24D3EE !important;
+  box-shadow: 0 6px 18px rgba(36, 211, 238, .14);
+}
+
+#athlys .btn.primary:hover,
+#athlys .btn-primary:hover,
+#athlys .primary-action:hover,
+#athlys .chat-composer .btn:hover,
+#athlys .auth-card .btn.primary:hover {
+  background: #55DFEF !important;
+  border-color: #55DFEF !important;
+  color: #13213c !important;
+}
+
+#athlys .btn.secondary,
+#athlys .btn-outline,
+#athlys .btn-secondary {
+  background: var(--athlys-surface-raised, var(--surface2));
+  color: var(--athlys-text, var(--text));
+  border-color: var(--athlys-line, var(--line));
+}
+
+#athlys input,
+#athlys select,
+#athlys textarea {
+  min-height: 43px;
+  border-radius: 11px;
+  border-color: var(--athlys-line, var(--line));
+  background: var(--athlys-surface-soft, var(--surface2));
+  color: var(--athlys-text, var(--text));
+}
+
+#athlys input::placeholder,
+#athlys textarea::placeholder {
+  color: var(--athlys-soft, var(--soft));
+}
+
+#athlys input:focus,
+#athlys select:focus,
+#athlys textarea:focus {
+  border-color: #24D3EE;
+  box-shadow: 0 0 0 3px rgba(36, 211, 238, .13);
+}
+
+#athlys .pill,
+#athlys .symbol,
+#athlys .quick-grid button {
+  border-radius: 12px;
+}
+
+#athlys .progress i {
+  background: linear-gradient(90deg, #24D3EE 0%, #B5F348 100%);
+}
+
+#athlys .mobile-nav {
+  background: color-mix(in srgb, var(--athlys-surface, var(--surface)) 96%, transparent);
+  border: 1px solid var(--athlys-line, var(--line));
+  border-radius: 18px;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, .18);
+}
+
+#athlys .mobile-nav button {
+  min-height: 52px;
+  border-radius: 13px;
+}
+
+#athlys .mobile-nav button.active {
+  background: rgba(36, 211, 238, .14);
+  color: #24D3EE;
+}
+
+:root[data-theme="light"] #athlys .mobile-nav button.active {
+  background: rgba(20, 126, 153, .12);
+  color: #147E99;
+}
+
+#athlys .assistant-launch {
+  background: #192B49;
+  color: #F3F0EC;
+  border: 1px solid rgba(36, 211, 238, .28);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+}
+
+#athlys .assistant-launch span {
+  background: #24D3EE;
+  color: #13213c;
+}
+
+#athlys .message-bubble.mine {
+  background: rgba(36, 211, 238, .14);
+  border: 1px solid rgba(36, 211, 238, .18);
+}
+
+#athlys .toast {
+  border-color: rgba(36, 211, 238, .45);
+  background: rgba(36, 211, 238, .10);
+  color: var(--athlys-text, var(--text));
+}
+
+#athlys .empty {
+  border-radius: 14px;
+}
+
+#athlys :focus-visible {
+  outline: 2px solid #24D3EE;
+  outline-offset: 3px;
+}
+
+/* Athlys Club keeps its light, warm administrative canvas and navy navigation. */
+body.athlys-club-app {
+  --bg: #F3F0EC;
+  --surface: #FBF9F4;
+  --surface2: #EAE4D9;
+  --line: rgba(19, 33, 60, .13);
+  --text: #13213c;
+  --muted: #536477;
+  --soft: #5D6B7C;
+  --cyan: #12677E;
+  --cyan-soft: rgba(20, 126, 153, .10);
+  --orange: #A0521C;
+  --green: #476B1D;
+  --red: #A23E3A;
+  --shadow: 0 10px 28px rgba(19, 33, 60, .07);
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  font-family: "DM Sans", "Manrope", Inter, system-ui, sans-serif;
+}
+
+:root[data-theme="dark"] body.athlys-club-app {
+  --bg: #13213c;
+  --surface: #192B49;
+  --surface2: #203654;
+  --line: rgba(227, 222, 213, .16);
+  --text: #F3F0EC;
+  --muted: #C5CED8;
+  --soft: #8297AD;
+  --cyan: #24D3EE;
+  --cyan-soft: rgba(36, 211, 238, .12);
+  --orange: #FA923B;
+  --green: #B5F348;
+  --red: #E47D77;
+  --shadow: 0 12px 32px rgba(0, 0, 0, .17);
+}
+
+#club-app {
+  background: var(--bg);
+  color: var(--text);
+}
+
+#club-app .topbar {
+  background: rgba(243, 240, 236, .96);
+  color: #13213c;
+  border-bottom: 1px solid rgba(19, 33, 60, .12);
+  box-shadow: 0 6px 22px rgba(19, 33, 60, .07);
+  backdrop-filter: blur(14px);
+}
+
+#club-app .sidebar {
+  background: linear-gradient(180deg, #13213c 0%, #1B2D4C 100%);
+  border-right: 1px solid rgba(227, 222, 213, .15);
+  box-shadow: 8px 0 28px rgba(19, 33, 60, .08);
+}
+
+#club-app .sidebar .club-ident b {
+  color: #F3F0EC;
+}
+
+#club-app .sidebar .club-ident small,
+#club-app .sidebar .nav-label,
+#club-app .sidebar .sidebar-status {
+  color: #AEBBD0;
+}
+
+#club-app .sidebar .nav-item {
+  min-height: 43px;
+  border-radius: 11px;
+  color: #C5CED8;
+}
+
+#club-app .sidebar .nav-item:hover {
+  background: rgba(243, 240, 236, .08);
+  color: #F3F0EC;
+}
+
+#club-app .sidebar .nav-item.active {
+  background: rgba(36, 211, 238, .13);
+  color: #F3F0EC;
+  box-shadow: inset 3px 0 #24D3EE;
+}
+
+#club-app .sidebar .nav-item.active .ico {
+  color: #24D3EE;
+}
+
+#club-app .metric,
+#club-app .panel,
+#club-app .person-card,
+#club-app .modal {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+#club-app .metric:after {
+  opacity: .45;
+}
+
+#club-app .metric:nth-child(4n) {
+  --wash: rgba(36, 211, 238, .12);
+}
+
+#club-app .metric:nth-child(4n) small {
+  color: var(--cyan);
+}
+
+#club-app .sync-card {
+  background:
+    radial-gradient(ellipse at 92% 12%, rgba(250, 146, 59, .16), transparent 38%),
+    linear-gradient(125deg, #13213c 0%, #1B2D4C 68%, #223755 100%);
+  border: 1px solid rgba(227, 222, 213, .15);
+  border-radius: 19px;
+  box-shadow: 0 12px 30px rgba(19, 33, 60, .14);
+}
+
+#club-app .sync-card h2,
+#club-app .sync-card strong {
+  color: #F3F0EC;
+}
+
+#club-app .sync-card p {
+  color: #C5CED8;
+}
+
+#club-app .sync-card .btn {
+  background: #24D3EE;
+  color: #13213c;
+  border-color: #24D3EE;
+}
+
+#club-app .btn {
+  min-height: 42px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  font-weight: 750;
+}
+
+#club-app .btn-primary,
+#club-app .btn-accent {
+  background: #24D3EE;
+  color: #13213c;
+  border-color: #24D3EE;
+  box-shadow: 0 6px 18px rgba(36, 211, 238, .14);
+}
+
+#club-app .btn-primary:hover,
+#club-app .btn-accent:hover {
+  background: #55DFEF;
+  border-color: #55DFEF;
+  color: #13213c;
+}
+
+#club-app .btn-outline {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--text);
+}
+
+#club-app .btn-soft {
+  background: var(--surface2);
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+#club-app .icon-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--line);
+}
+
+#club-app .field input,
+#club-app .field select,
+#club-app .field textarea,
+#club-app .toolbar-search {
+  min-height: 46px;
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--line);
+}
+
+#club-app .field input:focus,
+#club-app .field select:focus,
+#club-app .field textarea:focus,
+#club-app .toolbar-search:focus {
+  border-color: #24D3EE;
+  box-shadow: 0 0 0 3px rgba(36, 211, 238, .13);
+}
+
+#club-app .role-chip {
+  color: var(--cyan);
+  border-color: var(--line);
+  background: rgba(36, 211, 238, .07);
+}
+
+#club-app .modal {
+  border-radius: 19px;
+}
+
+#club-app .modal-head {
+  background: var(--surface);
+}
+
+#club-app .table-wrap {
+  border-radius: 15px;
+  box-shadow: 0 4px 16px rgba(19, 33, 60, .04);
+}
+
+:root[data-theme="dark"] #club-app .topbar {
+  background: rgba(19, 33, 60, .94);
+  color: #F3F0EC;
+  border-bottom-color: rgba(227, 222, 213, .15);
+}
+
+:root[data-theme="dark"] #club-app .sidebar {
+  background: linear-gradient(180deg, #172945 0%, #13213c 62%, #101D34 100%);
+}
+
+@media (max-width: 700px) {
+  #athlys .btn,
+  #athlys button.btn,
+  #club-app .btn,
+  #club-app .icon-btn,
+  #club-app .sidebar .nav-item {
+    min-height: 44px;
+  }
+
+  #athlys input,
+  #athlys select,
+  #athlys textarea,
+  #club-app .field input,
+  #club-app .field select,
+  #club-app .field textarea,
+  #club-app .toolbar-search {
+    min-height: 46px;
+    font-size: 16px;
+  }
+
+  #club-app .topbar {
+    gap: 10px;
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  #club-app .content {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #athlys *,
+  #athlys *::before,
+  #athlys *::after,
+  #club-app *,
+  #club-app *::before,
+  #club-app *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* CI verification checkpoint: repository Actions permissions updated. */
+
+
+/* ATHLYS — messaging workspace: familiar WhatsApp-style flow, in the official brand. */
+#athlys .chat-page{min-width:0}
+#athlys .chat-page>.heading{margin-bottom:14px}
+#athlys .chat-shell{border:1px solid var(--athlys-line,var(--line));border-radius:18px;background:var(--athlys-surface,var(--surface));box-shadow:var(--athlys-shadow,var(--shadow))}
+#athlys .chat-contacts{padding:14px 12px;background:var(--athlys-surface-soft,var(--surface2));border-right:1px solid var(--athlys-line,var(--line))}
+#athlys .chat-contacts-head{font-size:15px;margin:3px 5px 15px;color:var(--athlys-text,var(--text))}
+#athlys .chat-contact-section{margin:15px 8px 7px;color:var(--athlys-muted,var(--muted));font-size:9px;letter-spacing:.12em}
+#athlys .chat-contact{min-height:64px;gap:12px;padding:9px 10px;border-radius:12px;border-bottom:1px solid transparent;transition:background .16s ease,border-color .16s ease}
+#athlys .chat-contact:hover{background:color-mix(in srgb,var(--athlys-blue) 8%,var(--athlys-surface))}
+#athlys .chat-contact.active{background:color-mix(in srgb,var(--athlys-blue) 11%,var(--athlys-surface));box-shadow:inset 3px 0 var(--athlys-blue)}
+#athlys .chat-contact .avatar,#athlys .chat-contact .chat-group-avatar{width:42px;height:42px;min-width:42px;border-radius:50%;background:var(--athlys-surface-raised,var(--surface2));border:1px solid var(--athlys-line,var(--line));color:var(--athlys-blue)}
+#athlys .chat-contact b{font-size:12px;font-weight:750;color:var(--athlys-text,var(--text))}
+#athlys .chat-contact small{font-size:10px;color:var(--athlys-muted,var(--muted))}
+#athlys .chat-conversation{background-color:var(--athlys-bg,var(--bg));background-image:radial-gradient(circle at 15% 20%,rgba(36,211,238,.045) 0 1px,transparent 1.5px),radial-gradient(circle at 80% 72%,rgba(250,146,59,.035) 0 1px,transparent 1.5px);background-size:26px 26px,34px 34px}
+#athlys .chat-conversation-head{min-height:68px;padding:11px 18px;background:var(--athlys-surface,var(--surface));border-bottom:1px solid var(--athlys-line,var(--line))}
+#athlys .chat-conversation-head b{font-size:13px;font-weight:800;color:var(--athlys-text,var(--text))}
+#athlys .chat-conversation-head small{font-size:10px;color:var(--athlys-muted,var(--muted))}
+#athlys .chat-thread{padding:22px clamp(14px,3vw,30px);gap:8px;background-color:transparent;background-image:none}
+#athlys .chat-thread .message-bubble{max-width:min(78%,560px);padding:10px 13px;border:1px solid var(--athlys-line,var(--line));border-radius:14px 14px 14px 4px;background:var(--athlys-surface,var(--surface));color:var(--athlys-text,var(--text));box-shadow:0 2px 7px rgba(0,0,0,.055)}
+#athlys .chat-thread .message-bubble.mine{align-self:flex-end;border-color:color-mix(in srgb,var(--athlys-blue) 30%,transparent);border-radius:14px 14px 4px 14px;background:color-mix(in srgb,var(--athlys-blue) 14%,var(--athlys-surface))}
+#athlys .chat-thread .message-bubble p{font-size:12px;line-height:1.55}
+#athlys .chat-thread .message-bubble small{font-size:9px;color:var(--athlys-muted,var(--muted))}
+#athlys .chat-thread .message-bubble .team-message-author{color:var(--athlys-blue)}
+#athlys .chat-composer{min-height:70px;gap:10px;padding:11px 14px;background:var(--athlys-surface,var(--surface));border-top:1px solid var(--athlys-line,var(--line))}
+#athlys .chat-composer input{min-height:46px;border:1px solid var(--athlys-line,var(--line));border-radius:24px;padding:0 17px;background:var(--athlys-surface-soft,var(--surface2))}
+#athlys .chat-composer .btn{width:44px;min-width:44px;height:44px;border-radius:50%;background:var(--athlys-blue)!important;border-color:var(--athlys-blue)!important;color:#13213c!important;box-shadow:none}
+#athlys .chat-back{display:none;width:38px;height:38px;min-width:38px;align-items:center;justify-content:center;border:0;border-radius:50%;background:transparent;color:var(--athlys-blue);font-size:29px;line-height:1}
+#athlys .chat-back:hover{background:color-mix(in srgb,var(--athlys-blue) 10%,transparent)}
+#athlys .chat-empty{font-size:12px;color:var(--athlys-muted,var(--muted))}
+#club-app .card,#club-app .panel,#club-app .metric,#club-app .person-card{border-radius:16px;border-color:var(--line)}
+#club-app .panel-head h2,#club-app .page-head h1{letter-spacing:-.025em}
+@media(max-width:760px){
+ #athlys .chat-page>.heading{margin-bottom:12px}
+ #athlys .chat-page .chat-shell{display:grid;grid-template-columns:minmax(0,1fr);min-height:calc(100dvh - 220px);max-height:none;border-radius:16px}
+ #athlys .chat-page.mobile-list-open .chat-contacts{display:block;max-height:calc(100dvh - 250px);overflow-y:auto;padding:10px 12px;border:0;border-bottom:1px solid var(--athlys-line,var(--line))}
+ #athlys .chat-page.mobile-list-open .chat-contacts-head{display:flex;margin:3px 7px 12px;font-size:17px}
+ #athlys .chat-page.mobile-list-open .chat-contact-section{display:block;margin:13px 8px 6px}
+ #athlys .chat-page.mobile-list-open .chat-contact{display:flex;width:100%;min-width:0;max-width:none;min-height:68px;padding:10px 8px;border-radius:0;border-bottom:1px solid var(--athlys-line,var(--line))}
+ #athlys .chat-page.mobile-list-open .chat-contact b{font-size:13px}
+ #athlys .chat-page.mobile-list-open .chat-contact small{font-size:10px}
+ #athlys .chat-page.mobile-list-open .chat-conversation{display:none}
+ #athlys .chat-page.mobile-conversation-open{margin:-17px -14px 0}
+ #athlys .chat-page.mobile-conversation-open>.heading{display:none}
+ #athlys .chat-page.mobile-conversation-open .chat-shell{height:calc(100dvh - 62px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:360px;border:0;border-radius:0;box-shadow:none}
+ #athlys .chat-page.mobile-conversation-open .chat-contacts{display:none}
+ #athlys .chat-page.mobile-conversation-open .chat-conversation{display:flex;min-height:0;height:100%}
+ #athlys .chat-page.mobile-conversation-open .chat-conversation-head{min-height:62px;gap:8px;padding:8px 12px}
+ #athlys .chat-page.mobile-conversation-open .chat-back{display:inline-flex}
+ #athlys .chat-page.mobile-conversation-open .chat-thread{min-height:0;padding:14px 12px}
+ #athlys .chat-page.mobile-conversation-open .message-bubble{max-width:88%}
+ #athlys .chat-page.mobile-conversation-open .chat-composer{min-height:64px;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+ #athlys .chat-page.mobile-conversation-open .chat-composer input{font-size:16px}
+ body.athlys-chat-open #athlys .mobile-nav{display:none!important}
+ body.athlys-chat-open #athlys .main{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){#athlys .chat-contact{transition:none}}
+
+
+/* ==========================================================================
+   ATHLYS OFFICIAL APPLICATION DESIGN SYSTEM — v2.0
+   Source of truth for Coach, Athlete, PWA, Android WebView and Club.
+   Brand hues and the official logo are preserved. Presentation only.
+   ========================================================================== */
+
+:root {
+  --athlys-bg: #13213c;
+  --athlys-surface: #192B49;
+  --athlys-surface-raised: #203654;
+  --athlys-surface-soft: #162740;
+  --athlys-text: #F3F0EC;
+  --athlys-text-soft: #C5CED8;
+  --athlys-muted: #AEBBD0;
+  --athlys-soft: #8297AD;
+  --athlys-line: rgba(190, 205, 222, .16);
+  --athlys-line-strong: rgba(36, 211, 238, .38);
+  --athlys-blue: #24D3EE;
+  --athlys-green: #B5F348;
+  --athlys-orange: #FA923B;
+  --athlys-red: #E47D77;
+  --athlys-space-1: 4px;
+  --athlys-space-2: 8px;
+  --athlys-space-3: 12px;
+  --athlys-space-4: 16px;
+  --athlys-space-5: 20px;
+  --athlys-space-6: 24px;
+  --athlys-space-7: 32px;
+  --athlys-space-8: 40px;
+  --athlys-radius-sm: 10px;
+  --athlys-radius-control: 12px;
+  --athlys-radius-card: 16px;
+  --athlys-radius-panel: 20px;
+  --athlys-content-width: 1360px;
+  --athlys-shadow-soft: 0 2px 10px rgba(0, 0, 0, .08);
+  --athlys-shadow-card: 0 8px 24px rgba(0, 0, 0, .12);
+  --athlys-motion: 160ms ease;
+  --bg: var(--athlys-bg);
+  --surface: var(--athlys-surface);
+  --surface2: var(--athlys-surface-raised);
+  --line: var(--athlys-line);
+  --text: var(--athlys-text);
+  --muted: var(--athlys-muted);
+  --soft: var(--athlys-soft);
+  --cyan: var(--athlys-blue);
+  --orange: var(--athlys-orange);
+  --green: var(--athlys-green);
+  --red: var(--athlys-red);
+  --shadow: var(--athlys-shadow-card);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --athlys-bg: #F3F0EC;
+  --athlys-surface: #FBF9F4;
+  --athlys-surface-raised: #EAE4D9;
+  --athlys-surface-soft: #F7F4EE;
+  --athlys-text: #13213c;
+  --athlys-text-soft: #40516A;
+  --athlys-muted: #536477;
+  --athlys-soft: #5D6B7C;
+  --athlys-line: rgba(19, 33, 60, .13);
+  --athlys-line-strong: rgba(20, 126, 153, .34);
+  /* Accessible shades derived from the existing brand hues, not new brand colours. */
+  --athlys-blue: #12677E;
+  --athlys-green: #476B1D;
+  --athlys-orange: #A0521C;
+  --athlys-red: #A23E3A;
+  --athlys-shadow-soft: 0 2px 10px rgba(19, 33, 60, .035);
+  --athlys-shadow-card: 0 8px 24px rgba(19, 33, 60, .055);
+  --bg: var(--athlys-bg);
+  --surface: var(--athlys-surface);
+  --surface2: var(--athlys-surface-raised);
+  --line: var(--athlys-line);
+  --text: var(--athlys-text);
+  --muted: var(--athlys-muted);
+  --soft: var(--athlys-soft);
+  --cyan: var(--athlys-blue);
+  --orange: var(--athlys-orange);
+  --green: var(--athlys-green);
+  --red: var(--athlys-red);
+  --shadow: var(--athlys-shadow-card);
+}
+
+/* Shared foundations: quieter surfaces, stronger hierarchy, consistent rhythm. */
+html, body { background: var(--athlys-bg); }
+#athlys, #club-app, body.athlys-club-app {
+  color: var(--athlys-text);
+  font-family: "DM Sans", "Manrope", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+#athlys .layout { max-width: 1680px; }
+#athlys .main {
+  max-width: var(--athlys-content-width);
+  padding-top: clamp(22px, 3vw, 38px);
+  padding-left: clamp(16px, 3vw, 42px);
+  padding-right: clamp(16px, 3vw, 42px);
+}
+#athlys .heading { gap: 20px; margin-bottom: 22px; }
+#athlys .heading h1 {
+  font-size: clamp(26px, 2.7vw, 36px);
+  line-height: 1.12;
+  letter-spacing: -.04em;
+  font-weight: 800;
+}
+#athlys .heading p { max-width: 680px; font-size: 13px; line-height: 1.65; }
+#athlys .heading small, #athlys .card-head small { letter-spacing: .09em; }
+#athlys .sidebar { padding: 22px 14px; gap: 6px; }
+#athlys .sidebar-group button { min-height: 44px; padding: 10px 12px; border-radius: 12px; font-size: 12px; }
+#athlys .sidebar-group button.active {
+  background: rgba(36, 211, 238, .11);
+  box-shadow: inset 3px 0 var(--athlys-blue);
+}
+:root[data-theme="light"] #athlys .sidebar {
+  background: linear-gradient(180deg, #FBF9F4 0%, #F3F0EC 100%);
+}
+:root[data-theme="light"] #athlys .sidebar-group button.active {
+  color: var(--athlys-text);
+  background: rgba(18, 103, 126, .09);
+  box-shadow: inset 3px 0 var(--athlys-blue);
+}
+
+/* Cards and metrics: flat, calm, aligned; accents only communicate meaning. */
+#athlys .card, #athlys .metric, #athlys .exercise, #athlys .assistant-panel,
+#athlys .modal, #athlys .health-provider, #athlys .athlys-template,
+#athlys .surface-card, #athlys .team-profile, #athlys .coach-pulse {
+  background: var(--athlys-surface) !important;
+  color: var(--athlys-text);
+  border: 1px solid var(--athlys-line);
+  border-radius: var(--athlys-radius-card);
+  box-shadow: var(--athlys-shadow-soft);
+}
+#athlys .card {
+  padding: clamp(16px, 1.7vw, 22px);
+  margin-bottom: 14px;
+  transition: border-color var(--athlys-motion), box-shadow var(--athlys-motion);
+}
+#athlys .card:hover {
+  border-color: var(--athlys-line-strong);
+  box-shadow: var(--athlys-shadow-card);
+  transform: none;
+}
+#athlys .card-head { gap: 12px; margin-bottom: 16px; }
+#athlys .card h2, #athlys .card-head h2 { font-size: 15px; line-height: 1.35; letter-spacing: -.015em; }
+#athlys .card p { line-height: 1.6; }
+#athlys .metrics, #athlys .metrics.compact { gap: 12px; }
+#athlys .metric {
+  min-width: 0;
+  padding: 16px;
+  background: var(--athlys-surface-raised) !important;
+  border-radius: 14px;
+  box-shadow: none;
+}
+#athlys .metric small, #athlys .metric span {
+  color: var(--athlys-muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+#athlys .metric b {
+  margin: 8px 0 5px;
+  color: var(--athlys-text);
+  font-size: clamp(22px, 2vw, 28px);
+  letter-spacing: -.045em;
+  font-variant-numeric: tabular-nums;
+}
+#athlys .hero { gap: 12px; margin-bottom: 16px; }
+#athlys .hero > div {
+  padding: clamp(18px, 2vw, 24px);
+  background: var(--athlys-surface-raised);
+  border: 1px solid var(--athlys-line);
+  border-radius: var(--athlys-radius-card);
+  box-shadow: none;
+}
+#athlys .hero > div:first-child { border-left: 3px solid var(--athlys-orange); }
+#athlys .hero > div:nth-child(2) { border-left: 3px solid var(--athlys-blue); }
+#athlys .hero > div:first-child > b, #athlys .hero h2 { color: var(--athlys-text); }
+#athlys .hero small { color: var(--athlys-muted); }
+#athlys .progress { height: 7px; border-radius: 99px; background: var(--athlys-surface-raised); }
+#athlys .progress i { border-radius: inherit; background: var(--athlys-blue); }
+
+/* Controls: consistent touch targets and predictable visual priority. */
+#athlys .btn, #athlys button.btn {
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: var(--athlys-radius-control);
+  font-size: 12px;
+  font-weight: 750;
+  transition: background var(--athlys-motion), border-color var(--athlys-motion), box-shadow var(--athlys-motion);
+}
+#athlys .btn.primary, #athlys .btn-primary, #athlys .primary-action,
+#athlys .chat-composer .btn, #athlys .auth-card .btn.primary {
+  background: var(--athlys-blue) !important;
+  color: #13213c !important;
+  border: 1px solid var(--athlys-blue) !important;
+  box-shadow: none;
+}
+#athlys .btn.primary:hover, #athlys .btn-primary:hover, #athlys .primary-action:hover,
+#athlys .chat-composer .btn:hover, #athlys .auth-card .btn.primary:hover {
+  background: color-mix(in srgb, var(--athlys-blue) 88%, white) !important;
+  border-color: var(--athlys-blue) !important;
+  transform: none;
+}
+#athlys .btn.secondary, #athlys .btn-outline, #athlys .btn-secondary {
+  background: var(--athlys-surface-raised);
+  color: var(--athlys-text);
+  border: 1px solid var(--athlys-line);
+  box-shadow: none;
+}
+#athlys .btn.link, #athlys .text-action { color: var(--athlys-blue); }
+#athlys input, #athlys select, #athlys textarea {
+  min-height: 44px;
+  padding: 10px 13px;
+  border: 1px solid var(--athlys-line);
+  border-radius: var(--athlys-radius-control);
+  background: var(--athlys-surface-soft);
+  color: var(--athlys-text);
+  font-size: 14px;
+}
+#athlys input::placeholder, #athlys textarea::placeholder { color: var(--athlys-soft); opacity: 1; }
+#athlys input:focus, #athlys select:focus, #athlys textarea:focus {
+  border-color: var(--athlys-blue);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--athlys-blue) 16%, transparent);
+  outline: none;
+}
+#athlys label { color: var(--athlys-text-soft); line-height: 1.45; }
+#athlys :focus-visible, #club-app :focus-visible {
+  outline: 2px solid var(--athlys-blue);
+  outline-offset: 3px;
+}
+#athlys .pill, #athlys .symbol, #athlys .quick-grid button { border-radius: var(--athlys-radius-control); }
+
+/* Navigation, status and data visualisation. */
+#athlys .mobile-nav {
+  background: color-mix(in srgb, var(--athlys-surface) 96%, transparent);
+  border: 1px solid var(--athlys-line);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+}
+#athlys .mobile-nav button { min-height: 52px; border-radius: 12px; }
+#athlys .mobile-nav button.active {
+  background: color-mix(in srgb, var(--athlys-blue) 14%, var(--athlys-surface));
+  color: var(--athlys-blue);
+}
+#athlys .tabs { border-radius: 13px; border-color: var(--athlys-line); }
+#athlys .pill { font-weight: 700; }
+#athlys .toast { border-radius: 13px; box-shadow: var(--athlys-shadow-card); }
+#athlys .empty { padding: 22px; border: 1px dashed var(--athlys-line-strong); background: var(--athlys-surface-soft); }
+#athlys table { border-color: var(--athlys-line); }
+#athlys th { color: var(--athlys-muted); font-size: 10px; }
+#athlys td { color: var(--athlys-text-soft); }
+#athlys .assistant-launch {
+  background: var(--athlys-surface-raised);
+  color: var(--athlys-text);
+  border: 1px solid var(--athlys-line-strong);
+  box-shadow: var(--athlys-shadow-card);
+}
+#athlys .assistant-launch span { background: var(--athlys-blue); color: #13213c; }
+
+/* Club shares the same rhythm and colour semantics without losing its own IA. */
+body.athlys-club-app, :root[data-theme="light"] body.athlys-club-app {
+  --bg: var(--athlys-bg);
+  --surface: var(--athlys-surface);
+  --surface2: var(--athlys-surface-raised);
+  --line: var(--athlys-line);
+  --text: var(--athlys-text);
+  --muted: var(--athlys-muted);
+  --soft: var(--athlys-soft);
+  --cyan: var(--athlys-blue);
+  --orange: var(--athlys-orange);
+  --green: var(--athlys-green);
+  background: var(--athlys-bg) !important;
+  color: var(--athlys-text) !important;
+}
+#club-app { max-width: none; background: var(--athlys-bg); color: var(--athlys-text); }
+#club-app .topbar {
+  background: var(--athlys-surface) !important;
+  border-bottom: 1px solid var(--athlys-line);
+  box-shadow: none;
+}
+#club-app .sidebar {
+  background: #13213c !important;
+  border-right: 1px solid rgba(243, 240, 236, .12);
+  box-shadow: none;
+}
+#club-app .sidebar .club-ident b { color: #F3F0EC; }
+#club-app .sidebar .club-ident small, #club-app .sidebar .nav-label,
+#club-app .sidebar .sidebar-status { color: #AEBBD0; }
+#club-app .sidebar .nav-item { min-height: 44px; border-radius: 11px; color: #C5CED8; }
+#club-app .sidebar .nav-item.active {
+  background: rgba(36, 211, 238, .12);
+  color: #F3F0EC;
+  box-shadow: inset 3px 0 #24D3EE;
+}
+#club-app .sidebar .nav-item.active .ico { color: #24D3EE; }
+#club-app .content {
+  max-width: 1600px;
+  padding: 30px clamp(18px, 3vw, 44px) 72px;
+}
+#club-app .page-head { margin-bottom: 22px; }
+#club-app .page-head h1 { font-size: clamp(26px, 2.5vw, 35px); letter-spacing: -.04em; }
+#club-app .page-head p { font-size: 13px; line-height: 1.6; }
+#club-app .metric, #club-app .panel, #club-app .person-card, #club-app .modal {
+  background: var(--athlys-surface) !important;
+  border: 1px solid var(--athlys-line);
+  border-radius: var(--athlys-radius-card);
+  box-shadow: var(--athlys-shadow-soft);
+}
+#club-app .metric { padding: 16px; }
+#club-app .metric:after { display: none; }
+#club-app .metric small { color: var(--athlys-muted); font-size: 10px; }
+#club-app .metric b { font-size: 26px; color: var(--athlys-text); }
+#club-app .panel { padding: 20px; }
+#club-app .panel-head h2 { font-size: 15px; }
+#club-app .sync-card {
+  background: var(--athlys-surface-raised);
+  border: 1px solid var(--athlys-line);
+  border-left: 3px solid var(--athlys-blue);
+  border-radius: var(--athlys-radius-card);
+  box-shadow: none;
+}
+#club-app .sync-card h2, #club-app .sync-card strong { color: var(--athlys-text); }
+#club-app .sync-card p { color: var(--athlys-text-soft); }
+#club-app .sync-card .btn, #club-app .btn-primary, #club-app .btn-accent {
+  background: var(--athlys-blue);
+  color: #13213c;
+  border-color: var(--athlys-blue);
+  box-shadow: none;
+}
+#club-app .btn { min-height: 44px; padding: 10px 15px; border-radius: var(--athlys-radius-control); }
+#club-app .btn-outline { background: var(--athlys-surface); border-color: var(--athlys-line); color: var(--athlys-text); }
+#club-app .btn-soft { background: var(--athlys-surface-raised); border-color: var(--athlys-line); color: var(--athlys-text-soft); }
+#club-app .field input, #club-app .field select, #club-app .field textarea,
+#club-app .toolbar-search {
+  min-height: 44px; border-radius: var(--athlys-radius-control);
+  background: var(--athlys-surface-soft); color: var(--athlys-text);
+  border-color: var(--athlys-line); font-size: 14px;
+}
+#club-app .table-wrap { border-radius: 14px; box-shadow: none; }
+#club-app .data-table th { background: var(--athlys-surface-raised); color: var(--athlys-muted); }
+#club-app .data-table td { border-color: var(--athlys-line); color: var(--athlys-text-soft); }
+:root[data-theme="light"] #club-app .topbar { background: var(--athlys-surface) !important; color: var(--athlys-text); }
+:root[data-theme="light"] #club-app .sidebar { background: #13213c !important; }
+:root[data-theme="dark"] #club-app .topbar { background: var(--athlys-surface) !important; color: var(--athlys-text); }
+
+/* Responsive ergonomics: no horizontal scroll, 44px touch targets, calmer spacing. */
+@media (max-width: 900px) {
+  #athlys .main { padding-left: 16px; padding-right: 16px; }
+  #athlys .columns { grid-template-columns: minmax(0, 1fr); }
+  #club-app .content { padding-left: 18px; padding-right: 18px; }
+}
+@media (max-width: 700px) {
+  #athlys .main { padding: 18px 13px calc(104px + env(safe-area-inset-bottom)); }
+  #athlys .heading { margin-bottom: 16px; }
+  #athlys .heading h1 { font-size: clamp(24px, 7vw, 29px); }
+  #athlys .heading p { font-size: 12px; }
+  #athlys .card { padding: 15px; margin-bottom: 11px; border-radius: 14px; }
+  #athlys .metrics, #athlys .metrics.compact { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  #athlys .metric { padding: 13px; }
+  #athlys .metric b { font-size: 22px; }
+  #athlys .hero { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  #athlys .btn, #athlys button.btn, #club-app .btn, #club-app .icon-btn,
+  #club-app .sidebar .nav-item { min-height: 44px; }
+  #athlys input, #athlys select, #athlys textarea,
+  #club-app .field input, #club-app .field select, #club-app .field textarea,
+  #club-app .toolbar-search { min-height: 46px; font-size: 16px; }
+  #club-app .content { padding: 18px 14px calc(32px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #athlys *, #athlys *::before, #athlys *::after,
+  #club-app *, #club-app *::before, #club-app *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* Athlys Training Studio / Strength Lab — mobile-first, accessible */
+.athlys-week-nav{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.athlys-week-nav label{min-width:138px;font-size:.85rem}
+.athlys-week-nav input[type=date]{width:100%;min-height:40px;border:1px solid var(--border,#3e4a5d);border-radius:10px;background:var(--surface,#16233a);color:inherit;padding:9px}
+.athlys-week-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.athlys-week-days button{min-width:0;min-height:58px;padding:7px 4px;border:1px solid rgba(200,217,228,.22);border-radius:12px;background:rgba(22,35,58,.32);color:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.athlys-week-days button.active{border-color:#B5F348;background:rgba(181,243,72,.12)}
+.athlys-week-days button span{font-weight:650;font-size:clamp(.67rem,.9vw,.88rem)}
+.athlys-week-days button small{opacity:.76;font-size:clamp(.61rem,.7vw,.76rem)}
+.athlys-week-days button:focus-visible,.athlys-strength-row button:focus-visible{outline:2px solid #B5F348;outline-offset:3px}
+.athlys-strength-lab{margin-top:20px;border-top:1px solid rgba(181,243,72,.3);padding-top:15px}
+.athlys-strength-lab h3{margin:0 0 8px;font-size:1.02rem}
+.athlys-strength-row{margin:12px 0;padding:14px;border:1px solid rgba(200,217,228,.24);border-radius:12px}
+.athlys-strength-row legend{padding:0 8px;font-weight:700;color:#B5F348}
+.athlys-strength-row .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.athlys-strength-row label{min-width:0;font-size:.84rem}
+.athlys-strength-row select,.athlys-strength-row input{max-width:100%;min-height:40px}
+.athlys-strength-row [data-strength-preview]{font-size:.82rem;margin:9px 0}
+@media(max-width:560px){.athlys-week-days{gap:3px}.athlys-week-days button{padding:5px 2px;min-height:62px}.athlys-week-days button small{font-size:.6rem}.athlys-strength-row .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.athlys-week-days button,.athlys-strength-row{transition:none}}

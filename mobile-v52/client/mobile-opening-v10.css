@@ -1,0 +1,48 @@
+/* Athlys V10 mobile opening: opening sequence precedes the existing loading screen.
+   The official 3-second motion asset takes precedence when packaged; CSS remains
+   as an offline-safe fallback. Reduced-motion users get an immediate handoff. */
+html.athlys-opening-v10-active,html.athlys-opening-v10-active body{background:#13213c!important}
+html.athlys-opening-v10-active .athlys-auth-loader{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+#athlys-opening-v10{position:fixed;inset:0;z-index:11000;display:grid;place-items:center;overflow:hidden;
+  background:#13213c;color:#F3F0EC;isolation:isolate;opacity:1;visibility:visible;
+  padding:max(20px,env(safe-area-inset-top)) 22px max(20px,env(safe-area-inset-bottom));
+  transition:opacity .28s ease,visibility .28s ease}
+#athlys-opening-v10.is-complete{opacity:0;visibility:hidden;pointer-events:none}
+#athlys-opening-v10 .opening-stage{position:relative;display:grid;place-items:center;width:min(84vw,480px);
+  aspect-ratio:9/13;isolation:isolate}
+#athlys-opening-v10 .opening-ring{position:absolute;left:50%;top:47%;width:118px;height:118px;
+  transform:translate(-50%,-50%);overflow:visible;filter:drop-shadow(0 2px 12px rgba(0,0,0,.12))}
+#athlys-opening-v10 .opening-ring circle{fill:none;stroke-width:9;stroke-linecap:round;stroke-dasharray:68 280;stroke-dashoffset:68;
+  animation:athlys-v10-ring 1.15s cubic-bezier(.25,.8,.25,1) forwards}
+#athlys-opening-v10 .opening-ring circle:nth-child(2){animation-delay:.13s}
+#athlys-opening-v10 .opening-ring circle:nth-child(3){animation-delay:.26s}
+#athlys-opening-v10 .opening-ring circle:nth-child(4){animation-delay:.39s}
+#athlys-opening-v10 .opening-logo{position:absolute;top:47%;left:50%;width:42px;height:42px;
+  transform:translate(-50%,-50%) scale(.8);opacity:0;animation:athlys-v10-logo .46s .59s ease-out forwards}
+#athlys-opening-v10 .opening-name{position:absolute;top:calc(47% + 87px);left:50%;transform:translate(-50%,8px);
+  color:#F3F0EC;font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-size:clamp(24px,7vw,36px);font-weight:750;
+  letter-spacing:.22em;white-space:nowrap;opacity:0;animation:athlys-v10-name .4s 2s cubic-bezier(.2,.8,.2,1) forwards}
+#athlys-opening-v10 .opening-version{position:absolute;bottom:9%;left:50%;transform:translateX(-50%);
+  color:rgba(243,240,236,.44);font-size:9px;letter-spacing:.22em;white-space:nowrap}
+#athlys-opening-v10 .opening-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;
+  background:#13213c;opacity:0;transition:opacity .12s ease}
+#athlys-opening-v10 .opening-film.is-playing{opacity:1}
+#athlys-opening-v10 .opening-sound{position:absolute;z-index:3;bottom:max(30px,env(safe-area-inset-bottom));
+ right:22px;border:1px solid rgba(243,240,236,.25);border-radius:24px;background:rgba(19,33,60,.65);
+ color:#F3F0EC;padding:8px 12px;font-size:12px;cursor:pointer;display:none}
+#athlys-opening-v10 .opening-sound.is-visible{display:block}
+#athlys-opening-v10 .opening-sound:focus-visible{outline:2px solid #B5F348;outline-offset:4px}
+@keyframes athlys-v10-ring{to{stroke-dashoffset:0}}
+@keyframes athlys-v10-logo{to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes athlys-v10-name{to{opacity:1;transform:translate(-50%,0)}}
+@media(prefers-reduced-motion:reduce){#athlys-opening-v10,.opening-ring circle,.opening-logo,.opening-name{animation:none!important;transition:none!important}}
+
+/* Single official opening film. Slow startup uses static status, never another animation. */
+html[data-athlys-mobile="true"] #athlys-auth-loader{background:#13213c!important;animation:none!important;transition:none!important}
+html[data-athlys-mobile="true"] #athlys-auth-loader *,html[data-athlys-mobile="true"] #athlys-auth-loader *::before,html[data-athlys-mobile="true"] #athlys-auth-loader *::after{animation:none!important;transition:none!important}
+#athlys-opening-v10 .opening-static-logo{width:min(65vw,260px);height:auto;animation:none!important;opacity:1}
+#athlys-opening-v10 .opening-film{transition:none}
+
+/* No animated fallback or transition between film and application. */
+html.athlys-opening-v10-active #athlys-opening-v10{background:#13213c;transition:none!important}
+html[data-athlys-mobile="true"] #athlys-auth-loader::before,html[data-athlys-mobile="true"] #athlys-auth-loader::after{animation:none!important;transition:none!important}
