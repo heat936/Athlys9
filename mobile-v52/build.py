@@ -38,6 +38,8 @@ else: assert key.startswith("sb_publishable_"),"Not a publishable key"
 html=(out/"mobile.html").read_text()
 # Native bridge bundles are not required for the standalone browser.
 html=re.sub(r'<script>\(function\(\)\{var c=window\.Capacitor;.*?</script>',"",html,flags=re.S)
+# Reject hosting-vendor debug injection in the distributed mobile app.
+assert "vercel.live" not in html and "data-deployment-id" not in html, "Hosting toolbar found"
 (out/"mobile.html").write_text(html)
 (out/"index.html").write_text('<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Athlys Mobile</title><script>location.replace("/mobile.html"+location.search+location.hash)</script><a href="/mobile.html">Ouvrir Athlys</a></html>')
 (out/"robots.txt").write_text("User-agent: *\nDisallow: /\n")

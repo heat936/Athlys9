@@ -1,4 +1,4 @@
-const CACHE_NAME = "athlys-shell-v52-four-tabs";
+const CACHE_NAME = "athlys-shell-v52-ios-clean";
 const SHELL = [
   "/",
   "/index.html",
@@ -42,7 +42,15 @@ const SHELL = [
   "/assets/athlys-logo.webp",
   "/assets/athlys-logo.png",
   "/assets/athlys-logo.svg",
-  "/assets/athlys-lockup.svg"
+  "/assets/athlys-lockup.svg",
+  "/athlys-brand.css?v=1.1",
+  "/assets/fonts/inter-latin-ext-wght-normal.woff2",
+  "/assets/fonts/inter-latin-wght-normal.woff2",
+  "/assets/brand/track-editorial.webp",
+  "/assets/brand/lockup-horizontal.svg",
+  "/assets/brand/lockup-horizontal-inverse.svg",
+  "/assets/brand/icons.svg",
+  "/assets/brand/symbol-free.svg"
 ];
 
 self.addEventListener("install", event => {
