@@ -1,0 +1,69 @@
+name: Native runner availability
+on:
+  push:
+    branches: [qa/private-package-install]
+    paths: [.github/workflows/native-runner-check.yml]
+  workflow_dispatch:
+permissions: {}
+
+jobs:
+  android:
+    name: Boot Android 14 and open system settings
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - name: Boot a hardware-accelerated emulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+          image='system-images;android-34;google_apis;x86_64'
+          sudo chgrp "$(id -gn)" /dev/kvm
+          sudo chmod g+rw /dev/kvm
+          sdkmanager 'emulator' 'platform-tools' "$image" > "$RUNNER_TEMP/sdk.log" 2>&1
+          avdmanager create avd --force -n runtime -k "$image" --device pixel_6 <<<no > "$RUNNER_TEMP/avd.log" 2>&1
+          emulator -accel-check
+          emulator -avd runtime -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect -cores 2 -memory 2048 > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          trap 'adb emu kill >/dev/null 2>&1 || true' EXIT
+          timeout 240 adb wait-for-device
+          for ((i=0; i<120; i++)); do
+            [[ "$(adb shell getprop sys.boot_completed | tr -d '\r')" != 1 ]] || break
+            sleep 2
+          done
+          [[ "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" == 34 ]]
+          [[ "$(adb shell getprop sys.boot_completed | tr -d '\r')" == 1 ]]
+          adb shell input keyevent KEYCODE_WAKEUP
+          adb shell wm dismiss-keyguard
+          adb shell am start -W -a android.settings.SETTINGS > "$RUNNER_TEMP/activity.log"
+          grep -E '^Status: ok[[:space:]]*$' "$RUNNER_TEMP/activity.log"
+          adb shell pidof com.android.settings >/dev/null
+          echo 'Android 14 booted and launched the system Settings application.'
+
+  windows:
+    name: Start an x64 Windows process and verify loopback
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the native process and local TCP runtime
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not [Environment]::Is64BitOperatingSystem) { throw 'Expected x64 Windows.' }
+          $child = Start-Process "$env:SystemRoot/System32/cmd.exe" -ArgumentList '/d /c exit 0' -Wait -PassThru
+          if ($child.ExitCode -ne 0) { throw 'Windows process failed.' }
+          $listener = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, 0)
+          $listener.Start()
+          $client = [Net.Sockets.TcpClient]::new()
+          try {
+              $client.Connect([Net.IPAddress]::Loopback, $listener.LocalEndpoint.Port)
+              $server = $listener.AcceptTcpClient()
+              try {
+                  $client.GetStream().WriteByte(42)
+                  $server.GetStream().ReadTimeout = 3000
+                  if ($server.GetStream().ReadByte() -ne 42) { throw 'Loopback transport failed.' }
+              } finally { $server.Dispose() }
+          } finally {
+              $client.Dispose()
+              $listener.Stop()
+          }
+          Write-Output 'Native Windows process and loopback exchange passed.'
