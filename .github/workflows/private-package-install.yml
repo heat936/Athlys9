@@ -1,0 +1,66 @@
+name: Private package installation
+
+on:
+  push:
+    branches: [qa/private-package-install]
+    paths:
+      - .github/workflows/private-package-install.yml
+      - qa/private-package-install/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  receipt:
+    name: Verify release receipt
+    if: github.repository == 'heat936/Athlys9' && github.ref == 'refs/heads/qa/private-package-install'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Match private release and receipt
+        env:
+          GH_TOKEN: ${{ secrets.ATHLYS_READ_TOKEN }}
+        run: python3 qa/private-package-install/fetch_package.py manifest
+
+  android:
+    name: Android emulator
+    needs: receipt
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Download and verify APK
+        env:
+          GH_TOKEN: ${{ secrets.ATHLYS_READ_TOKEN }}
+        run: python3 qa/private-package-install/fetch_package.py android
+      - name: Install and launch online and offline
+        run: bash qa/private-package-install/android.sh
+
+  windows:
+    name: Windows (${{ matrix.package }})
+    needs: receipt
+    runs-on: windows-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [windows, club]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Download and verify installer
+        env:
+          GH_TOKEN: ${{ secrets.ATHLYS_READ_TOKEN }}
+          PACKAGE: ${{ matrix.package }}
+        run: python qa/private-package-install/fetch_package.py $env:PACKAGE
+        shell: pwsh
+      - name: Install and open the desktop application
+        run: ./qa/private-package-install/windows.ps1
+        shell: pwsh
