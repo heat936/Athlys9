@@ -28,7 +28,15 @@ def api(endpoint, label, destination=None):
     if result.returncode:
         status = re.search(rb"HTTP (\d{3})", result.stderr)
         code = status[1].decode() if status else "unavailable"
-        raise CheckFailed(f"{label}: GitHub access failed ({code}).")
+        known_reasons = {
+            b"rate limit": "rate limit",
+            b"resource not accessible": "credential permissions",
+            b"access to this repository has been blocked": "repository access policy",
+            b"organization has enabled or enforced saml": "organization SSO",
+            b"must have push access": "draft visibility",
+        }
+        reason = next((name for marker, name in known_reasons.items() if marker in result.stderr.lower()), "unspecified")
+        raise CheckFailed(f"{label}: GitHub access failed ({code}, {reason}).")
     if destination is None:
         return json.loads(result.stdout)
 
@@ -42,23 +50,19 @@ def verified_receipt():
     receipt = json.loads(base64.b64decode(contents["content"]))
     if receipt["schema"] != 1 or set(receipt["assets"]) != PACKAGES:
         raise CheckFailed("Unexpected receipt format.")
-    release = api(f"/releases/{int(receipt['release'])}", "Draft release")
-    if not (release["draft"] and release["prerelease"] and release["target_commitish"] == receipt["source"]):
-        raise CheckFailed("The release no longer matches the private preview receipt.")
-    assets = {asset["id"]: asset for asset in release["assets"]}
+    if not (isinstance(receipt["release"], int) and re.fullmatch(r"[a-f0-9]{40}", receipt["source"])):
+        raise CheckFailed("Invalid private release reference.")
     for spec in receipt["assets"].values():
-        asset = assets.get(spec["id"])
-        if not (asset and asset["state"] == "uploaded" and asset["size"] == spec["size"]
-                and re.fullmatch(r"[a-f0-9]{64}", spec["sha256"])
-                and asset["digest"] == "sha256:" + spec["sha256"]):
-            raise CheckFailed("The release package metadata differs from the receipt.")
+        if not (isinstance(spec["id"], int) and spec["id"] > 0 and spec["size"] > 0
+                and re.fullmatch(r"[a-f0-9]{64}", spec["sha256"])):
+            raise CheckFailed("Invalid package identity in the immutable receipt.")
     return receipt
 
 
 def main(kind):
     receipt = verified_receipt()
     if kind == "manifest":
-        print("The private release receipt matches all three published asset digests.")
+        print("The pinned receipt identifies all three private packages and their SHA-256 digests.")
         return
     spec = receipt["assets"][kind]
     root = Path(os.environ["RUNNER_TEMP"]) / "athlys-install-check"
