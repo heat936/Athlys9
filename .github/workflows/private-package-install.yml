@@ -6,6 +6,7 @@ on:
     paths:
       - .github/workflows/private-package-install.yml
       - qa/private-package-install/**
+      - qa/native-runner/**
   workflow_dispatch:
 
 permissions:
