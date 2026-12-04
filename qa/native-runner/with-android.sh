@@ -12,8 +12,8 @@ if [[ ! -w /dev/kvm ]]; then
   sudo chgrp "$(id -gn)" /dev/kvm
   sudo chmod g+rw /dev/kvm
 fi
-emulator -accel-check
 sdkmanager 'emulator' 'platform-tools' "$image" > "$RUNNER_TEMP/qa-sdk.log" 2>&1 || { tail -12 "$RUNNER_TEMP/qa-sdk.log"; exit 1; }
+emulator -accel-check
 avdmanager create avd --force -n runtime -k "$image" --device pixel_6 <<<no > "$RUNNER_TEMP/qa-avd.log" 2>&1 || { tail -12 "$RUNNER_TEMP/qa-avd.log"; exit 1; }
 emulator -list-avds | grep -Fx runtime
 config="$ANDROID_AVD_HOME/runtime.avd/config.ini"
