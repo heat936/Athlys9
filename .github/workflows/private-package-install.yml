@@ -40,7 +40,7 @@ jobs:
           GH_TOKEN: ${{ secrets.ATHLYS_READ_TOKEN }}
         run: python3 qa/private-package-install/fetch_package.py android
       - name: Install and launch online and offline
-        run: bash qa/private-package-install/android.sh
+        run: bash qa/native-runner/with-android.sh bash qa/private-package-install/android.sh
 
   windows:
     name: Windows (${{ matrix.package }})

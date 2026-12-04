@@ -2,7 +2,7 @@ name: Native runner availability
 on:
   push:
     branches: [qa/private-package-install]
-    paths: [.github/workflows/native-runner-check.yml]
+    paths: [.github/workflows/native-runner-check.yml, qa/native-runner/**]
   workflow_dispatch:
 permissions: {}
 
@@ -11,33 +11,22 @@ jobs:
     name: Boot Android 14 and open system settings
     runs-on: ubuntu-24.04
     timeout-minutes: 18
+    permissions:
+      contents: read
     steps:
-      - name: Boot a hardware-accelerated emulator
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: qa/native-runner
+          persist-credentials: false
+      - name: Boot the emulator and launch Settings
         shell: bash
         run: |
-          set -euo pipefail
-          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
-          image='system-images;android-34;google_apis;x86_64'
-          sudo chgrp "$(id -gn)" /dev/kvm
-          sudo chmod g+rw /dev/kvm
-          sdkmanager 'emulator' 'platform-tools' "$image" > "$RUNNER_TEMP/sdk.log" 2>&1
-          avdmanager create avd --force -n runtime -k "$image" --device pixel_6 <<<no > "$RUNNER_TEMP/avd.log" 2>&1
-          emulator -accel-check
-          emulator -avd runtime -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect -cores 2 -memory 2048 > "$RUNNER_TEMP/emulator.log" 2>&1 &
-          trap 'adb emu kill >/dev/null 2>&1 || true' EXIT
-          timeout 240 adb wait-for-device
-          for ((i=0; i<120; i++)); do
-            [[ "$(adb shell getprop sys.boot_completed | tr -d '\r')" != 1 ]] || break
-            sleep 2
-          done
-          [[ "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" == 34 ]]
-          [[ "$(adb shell getprop sys.boot_completed | tr -d '\r')" == 1 ]]
-          adb shell input keyevent KEYCODE_WAKEUP
-          adb shell wm dismiss-keyguard
-          adb shell am start -W -a android.settings.SETTINGS > "$RUNNER_TEMP/activity.log"
-          grep -E '^Status: ok[[:space:]]*$' "$RUNNER_TEMP/activity.log"
-          adb shell pidof com.android.settings >/dev/null
-          echo 'Android 14 booted and launched the system Settings application.'
+          bash qa/native-runner/with-android.sh bash -euo pipefail -c '
+            adb shell am start -W -a android.settings.SETTINGS > "$RUNNER_TEMP/activity.log"
+            grep -E "^Status: ok[[:space:]]*$" "$RUNNER_TEMP/activity.log"
+            adb shell pidof com.android.settings >/dev/null
+            echo "Android 14 launched the system Settings application."
+          '
 
   windows:
     name: Start an x64 Windows process and verify loopback

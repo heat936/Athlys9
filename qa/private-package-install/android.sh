@@ -2,28 +2,8 @@
 set -euo pipefail
 root="$RUNNER_TEMP/athlys-install-check"
 sdk="${ANDROID_HOME:?}"
-image='system-images;android-34;google_apis;x86_64'
-export PATH="$sdk/platform-tools:$sdk/emulator:$sdk/cmdline-tools/latest/bin:$PATH"
-stage='SDK and emulator setup'
-trap 'echo "Android check failed during $stage." >&2' ERR
-trap 'adb emu kill >/dev/null 2>&1 || true' EXIT
-if [[ ! -w /dev/kvm ]]; then
-  sudo chgrp "$(id -gn)" /dev/kvm
-  sudo chmod g+rw /dev/kvm
-fi
-sdkmanager 'platform-tools' 'emulator' "$image" >"$root/sdk.log" 2>&1
-avdmanager create avd --force -n installation -k "$image" --device pixel_6 <<<no >"$root/avd.log" 2>&1
-stage='emulator boot'
-emulator -avd installation -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect -cores 2 -memory 2048 >"$root/emulator.log" 2>&1 &
-timeout 240 adb wait-for-device >"$root/adb.log" 2>&1
-for ((i=0; i<120; i++)); do
-  [[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" != 1 ]] || break
-  sleep 2
-done
-[[ "$(adb shell getprop sys.boot_completed | tr -d '\r')" == 1 ]]
-adb shell input keyevent KEYCODE_WAKEUP >/dev/null
-adb shell wm dismiss-keyguard >/dev/null
 stage='package installation'
+trap 'echo "Android check failed during $stage." >&2' ERR
 aapt=$(find "$sdk/build-tools" -type f -name aapt | sort -V | tail -1)
 [[ -x "$aapt" ]]
 "$aapt" dump badging "$root/package.apk" >"$root/badging.log" 2>&1
