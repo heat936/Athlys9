@@ -59,6 +59,13 @@ jobs:
           specify workflow list
           bash -n .specify/scripts/bash/*.sh
           echo "OFFICIAL_GENERIC_BOOTSTRAP_PASS"
+          python3 - <<'PY'
+          import pathlib, hashlib, base64, json
+          paths = sorted([p for p in pathlib.Path(".specify").rglob("*") if p.is_file()] + [p for p in pathlib.Path(".agents/skills").glob("speckit-*/SKILL.md") if p.is_file()])
+          for p in paths:
+              data = p.read_bytes()
+              print("SPECKIT_EXPORT " + json.dumps({"path":str(p),"sha256":hashlib.sha256(data).hexdigest(),"git_sha":hashlib.sha1(b"blob "+str(len(data)).encode()+b"\x00"+data).hexdigest(),"base64":base64.b64encode(data).decode()}), flush=True)
+          PY
       - name: Upload generic generated scaffold
         uses: actions/upload-artifact@v4
         with:
@@ -67,4 +74,26 @@ jobs:
             ${{ runner.temp }}/spec-kit-generic-qa/.specify
             ${{ runner.temp }}/spec-kit-generic-qa/.agents/skills
           include-hidden-files: true
+          retention-days: 1
+      - name: Build offline Python 3.13 wheelhouse from pinned official source
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.local/bin:$PATH"
+          uv python install 3.13
+          uv venv --python 3.13 --seed "$RUNNER_TEMP/speckit-wheel-venv"
+          git clone --quiet --depth 1 --branch v1.4.8 https://github.com/github/spec-kit.git "$RUNNER_TEMP/spec-kit-source"
+          test "$(git -C "$RUNNER_TEMP/spec-kit-source" rev-parse HEAD)" = 4ffb98d96e958f51492544e31a6edeee2f029cfd
+          mkdir -p "$RUNNER_TEMP/speckit-wheelhouse"
+          "$RUNNER_TEMP/speckit-wheel-venv/bin/python" -m pip wheel --wheel-dir "$RUNNER_TEMP/speckit-wheelhouse" "$RUNNER_TEMP/spec-kit-source"
+          cd "$RUNNER_TEMP/speckit-wheelhouse"
+          sha256sum *.whl > SHA256SUMS
+          uv venv --python 3.13 "$RUNNER_TEMP/speckit-offline-test"
+          uv pip install --python "$RUNNER_TEMP/speckit-offline-test/bin/python" --no-index --find-links . specify-cli==1.4.8
+          "$RUNNER_TEMP/speckit-offline-test/bin/specify" --version
+      - name: Upload offline wheelhouse
+        uses: actions/upload-artifact@v4
+        with:
+          name: spec-kit-v1.4.8-python313-wheelhouse
+          path: ${{ runner.temp }}/speckit-wheelhouse
           retention-days: 1
