@@ -1,0 +1,57 @@
+name: Generic agent and dependency offline preparation
+on:
+  push:
+    branches: ['qa/spec-kit-v1-4-8-bootstrap']
+    paths: ['.github/workflows/spec-kit-offline-agent-deps.yml']
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Install public Codex CLI in disposable directory
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/agent-kit"
+          cd "$RUNNER_TEMP/agent-kit"
+          npm init -y >/dev/null
+          version="$(npm view @openai/codex version)"
+          npm install --save-exact --no-audit --no-fund "@openai/codex@$version"
+          ./node_modules/.bin/codex --version
+          set +e
+          ./node_modules/.bin/codex login status
+          rc=$?
+          set -e
+          echo "CODEX_AUTH_STATUS_EXIT=$rc"
+          tar -czf "$RUNNER_TEMP/codex-offline-linux-x64.tar.gz" package.json package-lock.json node_modules
+          cd "$RUNNER_TEMP"
+          sha256sum codex-offline-linux-x64.tar.gz > codex-offline-linux-x64.sha256
+      - name: Resolve public JavaScript packages and cache for offline installation
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/npm-fixture"
+          cd "$RUNNER_TEMP/npm-fixture"
+          cat > package.json <<'JSON'
+          {"name":"generic-offline-fixture","version":"1.0.0","private":true,"dependencies":{"@capacitor/android":"^7.4.3","@capacitor/core":"^7.4.3","@capacitor/local-notifications":"^7.0.0","@capacitor/app":"^7.0.0","@supabase/supabase-js":"2.118.0","@capgo/capacitor-health":"7.0.2","@capacitor/ios":"^7.4.3","@electric-sql/pglite":"0.5.16","@capacitor/splash-screen":"^7.0.0"},"devDependencies":{"@capacitor/cli":"^7.4.3","esbuild":"^0.25.11"},"overrides":{"tslib":"2.8.1"}}
+          JSON
+          npm install --no-audit --no-fund --cache "$RUNNER_TEMP/npm-cache"
+          node -e "import('@electric-sql/pglite').then(async({PGlite})=>{const db=new PGlite();console.log((await db.query('select 1 as ok')).rows);await db.close()})"
+          ./node_modules/.bin/esbuild --version
+          npm ci --offline --no-audit --no-fund --cache "$RUNNER_TEMP/npm-cache"
+          tar -czf "$RUNNER_TEMP/generic-npm-offline.tar.gz" -C "$RUNNER_TEMP" npm-fixture/package.json npm-fixture/package-lock.json npm-cache/_cacache
+          cd "$RUNNER_TEMP"
+          sha256sum generic-npm-offline.tar.gz > generic-npm-offline.sha256
+      - name: Upload public dependency bundles
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: generic-offline-agent-and-npm
+          path: |
+            ${{ runner.temp }}/codex-offline-linux-x64.tar.gz
+            ${{ runner.temp }}/codex-offline-linux-x64.sha256
+            ${{ runner.temp }}/generic-npm-offline.tar.gz
+            ${{ runner.temp }}/generic-npm-offline.sha256
+          retention-days: 1
