@@ -1,0 +1,65 @@
+name: Official Spec Kit 1.4.8 generic bootstrap
+on:
+  push:
+    branches: ['qa/spec-kit-v1-4-8-bootstrap']
+    paths: ['.github/workflows/spec-kit-official-bootstrap.yml']
+permissions:
+  contents: read
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Install official pinned CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v uv >/dev/null; then
+            python3 -m pip install --user uv
+            export PATH="$HOME/.local/bin:$PATH"
+          fi
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          uv --version
+          uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@4ffb98d96e958f51492544e31a6edeee2f029cfd
+          export PATH="$(uv tool dir --bin):$PATH"
+          echo "$(uv tool dir --bin)" >> "$GITHUB_PATH"
+          specify --version
+          specify --help
+          specify init --help
+      - name: Initialize isolated generic Codex project
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.local/bin:$PATH"
+          git config --global user.name "Generic QA"
+          git config --global user.email "qa@example.invalid"
+          help="$(specify init --help | sed -E 's/\x1B\[[0-9;]*[mK]//g')"
+          extra=()
+          if grep -q -- '--ignore-integration-tools' <<< "$help"; then
+            extra+=(--ignore-integration-tools)
+          elif grep -q -- '--ignore-agent-tools' <<< "$help"; then
+            extra+=(--ignore-agent-tools)
+          else
+            npm install --prefix "$RUNNER_TEMP/codex-cli" @openai/codex
+            export PATH="$RUNNER_TEMP/codex-cli/node_modules/.bin:$PATH"
+            codex --version
+          fi
+          specify check
+          cd "$RUNNER_TEMP"
+          specify init spec-kit-generic-qa --integration codex --script sh --non-interactive "${extra[@]}"
+          cd spec-kit-generic-qa
+          test -d .specify
+          test -f .agents/skills/speckit-specify/SKILL.md
+          test -f .agents/skills/speckit-constitution/SKILL.md
+          find .specify .agents/skills -type f | sort
+          git status --short --branch
+          echo "OFFICIAL_GENERIC_BOOTSTRAP_PASS"
+      - name: Upload generic generated scaffold
+        uses: actions/upload-artifact@v4
+        with:
+          name: spec-kit-v1.4.8-generic-scaffold
+          path: |
+            ${{ runner.temp }}/spec-kit-generic-qa/.specify
+            ${{ runner.temp }}/spec-kit-generic-qa/.agents/skills
+          include-hidden-files: true
+          retention-days: 1
