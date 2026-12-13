@@ -1,6 +1,10 @@
 name: Athlys integration validation — staging only
 
 on:
+  push:
+    branches: ["validate/athlys-integration-20261214"]
+    paths:
+      - ".github/workflows/athlys-integration-validation.yml"
   pull_request:
     types: [opened, synchronize, reopened]
     paths:
@@ -27,6 +31,11 @@ jobs:
       (
         github.event_name == 'workflow_dispatch' ||
         (
+          github.event_name == 'push' &&
+          github.ref == 'refs/heads/validate/athlys-integration-20261214'
+        ) ||
+        (
+          github.event_name == 'pull_request' &&
           github.event.pull_request.head.repo.full_name == github.repository &&
           github.head_ref == 'validate/athlys-integration-20261214'
         )
