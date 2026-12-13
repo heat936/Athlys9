@@ -5,10 +5,12 @@ on:
     branches: ["validate/athlys-integration-20261214"]
     paths:
       - ".github/workflows/athlys-integration-validation.yml"
+      - "docs/ci/VALIDATION-NOTES.md"
   pull_request:
     types: [opened, synchronize, reopened]
     paths:
       - ".github/workflows/athlys-integration-validation.yml"
+      - "docs/ci/VALIDATION-NOTES.md"
   workflow_dispatch:
     inputs:
       source_ref:
