@@ -1,0 +1,204 @@
+name: Athlys integration validation — staging only
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - ".github/workflows/athlys-integration-validation.yml"
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        description: "Private Athlys2 ref to validate"
+        required: true
+        type: string
+        default: "integration/athlys-unified-20261213"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: athlys-integration-validation
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    if: >-
+      github.repository == 'heat936/Athlys9' &&
+      (
+        github.event_name == 'workflow_dispatch' ||
+        (
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          github.head_ref == 'validate/athlys-integration-20261214'
+        )
+      )
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      ATHLYS_SOURCE_REF: ${{ github.event.inputs.source_ref || 'integration/athlys-unified-20261213' }}
+    steps:
+      - name: Checkout the exact private Athlys source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: heat936/Athlys2
+          ref: ${{ env.ATHLYS_SOURCE_REF }}
+          token: ${{ secrets.ATHLYS_READ_TOKEN }}
+          persist-credentials: false
+          path: source
+
+      - name: Record source revision
+        id: source
+        run: |
+          set -euo pipefail
+          sha="$(git -C source rev-parse HEAD)"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          {
+            echo "## Athlys source"
+            echo "- Ref: $ATHLYS_SOURCE_REF"
+            echo "- Commit: $sha"
+            echo "- Backend: staging only"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84de2e1f1d8f6e8f1
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: source/package-lock.json
+
+      - name: Install locked dependencies
+        working-directory: source
+        run: npm ci --no-audit --no-fund
+
+      - name: Replace production client configuration with staging configuration
+        working-directory: source
+        run: |
+          set -euo pipefail
+          cat > web/app-config.js <<'CONFIG'
+          // Public staging configuration for isolated QA. Never use a service-role key here.
+          window.ATHLYS_CONFIG = {
+            url: "https://avonfqgechvrnqxmbufn.supabase.co",
+            anonKey: "sb_publishable_DmH8goDuKIUhmxhATfKanQ_emVtrEeT"
+          };
+          CONFIG
+          grep -q 'avonfqgechvrnqxmbufn.supabase.co' web/app-config.js
+          grep -q 'sb_publishable_DmH8goDuKIUhmxhATfKanQ_emVtrEeT' web/app-config.js
+          ! grep -q 'ixccwxonchzzjdjeajzw' web/app-config.js
+
+      - name: Build web assets and run release verification
+        working-directory: source
+        run: |
+          set -euo pipefail
+          npm run build:web
+          npm run verify:release
+          node --check web/app.js
+          node --check web/sw.js
+          node --check web/mobile.js
+          node --check web/native-app.bundle.js
+          node --check web/intent-launcher.bundle.js
+          node --check web/supabase-client.bundle.js
+          node scripts/check-cross-app-visual-system.cjs
+          node --test web/mobile-experience.test.cjs
+
+      - name: Verify service-worker shell assets
+        working-directory: source
+        run: |
+          set -euo pipefail
+          node - <<'NODE'
+          const fs = require("node:fs");
+          const path = require("node:path");
+          const sw = fs.readFileSync("web/sw.js", "utf8");
+          const start = sw.indexOf("const SHELL = [");
+          if (start < 0) throw new Error("Service-worker SHELL array is missing.");
+          const end = sw.indexOf("];", start);
+          if (end < 0) throw new Error("Service-worker SHELL array is unterminated.");
+          const body = sw.slice(start, end);
+          const urls = body.split(/["']/).filter((value, index) => index % 2 === 1);
+          if (!urls.length) throw new Error("Service-worker SHELL array is empty.");
+          for (const url of urls) {
+            if (/^https?:/.test(url)) continue;
+            const relative = url.replace(/^\//, "").split("?")[0];
+            const file = path.join("web", relative);
+            if (!fs.existsSync(file)) throw new Error("Missing precached asset: " + url);
+          }
+          console.log("PASS: " + urls.length + " service-worker shell entries resolve.");
+          NODE
+
+      - name: Package staging PWA client only
+        working-directory: source
+        run: |
+          set -euo pipefail
+          mkdir -p ../output
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile, ZIP_DEFLATED
+          import hashlib
+          import re
+
+          root = Path("web")
+          output = Path("../output")
+          allowed = {".html", ".js", ".css", ".webmanifest", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".ico", ".woff", ".woff2", ".wasm", ".mp4", ".txt", ".json"}
+          excluded = {".git", "node_modules", "tests", "test", "research", "data", "__tests__"}
+          secret_patterns = [
+              re.compile(rb"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
+              re.compile(rb"sb_secret_[A-Za-z0-9_-]{24,}")
+          ]
+          files = {}
+          for path in root.rglob("*"):
+              if not path.is_file() or path.is_symlink():
+                  continue
+              relative = path.relative_to(root)
+              if any(part.startswith(".") or part in excluded for part in relative.parts):
+                  continue
+              if path.suffix.lower() not in allowed:
+                  continue
+              lower_name = path.name.lower()
+              if any(term in lower_name for term in ("test", "spec", "secret", "credential", "token", "fixture")):
+                  continue
+              data = path.read_bytes()
+              if any(pattern.search(data) for pattern in secret_patterns):
+                  raise SystemExit("Potential private credential detected in client asset: " + relative.as_posix())
+              files[relative.as_posix()] = data
+
+          required = {"index.html", "app.html", "mobile.html", "club-app.html", "app-config.js", "sw.js", "mobile.webmanifest"}
+          missing = required - files.keys()
+          if missing:
+              raise SystemExit("Missing required PWA files: " + ", ".join(sorted(missing)))
+          config = files["app-config.js"]
+          if b"avonfqgechvrnqxmbufn.supabase.co" not in config or b"ixccwxonchzzjdjeajzw" in config:
+              raise SystemExit("PWA artifact is not isolated to the staging backend.")
+
+          archive = output / "Athlys-integration-staging-PWA.zip"
+          with ZipFile(archive, "w", ZIP_DEFLATED) as zipped:
+              for name, data in sorted(files.items()):
+                  zipped.writestr(name, data)
+          with ZipFile(archive) as zipped:
+              corrupt = zipped.testzip()
+              if corrupt:
+                  raise SystemExit("Corrupt PWA archive entry: " + corrupt)
+          digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+          (output / "SHA256SUMS.txt").write_text(digest + "  " + archive.name + "\n", encoding="utf-8")
+          print("PASS: packaged " + str(len(files)) + " client files; staging-only configuration; no source tests, research data or model weights.")
+          PY
+
+      - name: Upload short-lived QA artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: athlys-integration-staging-pwa
+          path: |
+            output/Athlys-integration-staging-PWA.zip
+            output/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+
+      - name: Report validation boundary
+        if: always()
+        run: |
+          {
+            echo ""
+            echo "## Scope boundary"
+            echo "- Backend: staging only."
+            echo "- Artifact: client-only PWA ZIP and SHA-256."
+            echo "- No APK, no source archive, no model weights, no athlete data."
+            echo "- No database writes, production deployment or public release."
+            echo "- Android packaging remains separate until the current native build flow is extracted and validated."
+          } >> "$GITHUB_STEP_SUMMARY"
